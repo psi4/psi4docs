@@ -46,7 +46,7 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" type="text/css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noticia+Text:400,i,b,bi|Open+Sans:400,i,b,bi|Roboto+Mono:400,i,b,bi&amp;display=swap" type="text/css" />
     
-    <script src="_static/documentation_options.js?v=e91aa96a"></script>
+    <script src="_static/documentation_options.js?v=edceeb00"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -101,7 +101,7 @@
     <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
     <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/add_tests.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
-    <li><a href="http://github.com/psi4/psi4/tree/c31202f">1.12a1.dev73</a></li>
+    <li><a href="http://github.com/psi4/psi4/tree/c7a1882">1.12a1.dev74</a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
     <li class="nav-item nav-item-0"><a href="index.html">
         <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
@@ -254,6 +254,17 @@ Most tests need only the simple form of the runner line <code class="docutils li
 This uses QCEngine machinery to execute <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">psi4</span> <span class="pre">input.dat</span></code>.
 If additional input files are needed from the test directory, their names can be added to the the second argument list as shown above.
 Those additional input files <em>do</em> need to be registered in <a class="extlink-source reference external" href="https://github.com/psi4/psi4/blob/master/psi4/CMakeLists.txt">psi4/psi4/CMakeLists.txt</a>.</p>
+<p>A test that fetches a geometry from PubChem (a <code class="docutils literal notranslate"><span class="pre">pubchem:</span></code> line in the molecule) should wrap the runner line in <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">xfail_on_pubchem_unavailable():</span></code>, as in <a class="extlink-source reference external" href="https://github.com/psi4/psi4/blob/master/tests/pubchem1/test_input.py">psi4/tests/pubchem1/test_input.py</a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">addons</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="nd">@ctest_labeler</span><span class="p">(</span><span class="s2">"misc;cart"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_pubchem1</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">xfail_on_pubchem_unavailable</span><span class="p">():</span>
+        <span class="n">ctest_runner</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The test then xfails rather than fails if PubChem is busy (HTTP 503), times out (HTTP 504), or can’t be reached, so an outage doesn’t show up as a failure.
+Any other error still fails the test.</p>
 <p>Finally, the label string passed to CTest is here handed to pytest, with a few changes:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">psi</span></code> added automatically, so exclude it when copying from CTest <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code></p></li>
@@ -879,7 +890,7 @@ See <a class="reference external" href="https://molssi.github.io/QCElemental/v0.
     <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
     <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/add_tests.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
-    <li><a href="http://github.com/psi4/psi4/tree/c31202f">1.12a1.dev73</a></li>
+    <li><a href="http://github.com/psi4/psi4/tree/c7a1882">1.12a1.dev74</a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
     <li class="nav-item nav-item-0"><a href="index.html">
         <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
@@ -892,7 +903,7 @@ See <a class="reference external" href="https://molssi.github.io/QCElemental/v0.
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2007-2026, The Psi4 Project.
-      Last updated on Saturday, 28 November 2026 09:19AM.
+      Last updated on Tuesday, 01 December 2026 12:21AM.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
     </div>
     <!-- cloud_sptheme 1.4 -->
