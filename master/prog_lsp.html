@@ -1,0 +1,487 @@
+<!-- 
+#
+# @BEGIN LICENSE
+#
+# Psi4: an open-source quantum chemistry software package
+#
+# Copyright (c) 2007-2017 The Psi4 Developers.
+#
+# The copyrights for code used from other parties are included in
+# the corresponding files.
+#
+# This file is part of Psi4.
+#
+# Psi4 is free software; you can redistribute it and/or modify
+# it under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, version 3.
+#
+# Psi4 is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public License along
+# with Psi4; if not, write to the Free Software Foundation, Inc.,
+# 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+#
+# @END LICENSE
+# -->
+
+
+
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>C++ code navigation with the clangd language server</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=88a353b9" />
+    <link rel="stylesheet" type="text/css" href="_static/psi4.css?v=5cda37dd" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=fd3f3429" />
+    <link rel="stylesheet" type="text/css" href="_static/autodoc_pydantic.css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" type="text/css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noticia+Text:400,i,b,bi|Open+Sans:400,i,b,bi|Roboto+Mono:400,i,b,bi&amp;display=swap" type="text/css" />
+    
+    <script src="_static/documentation_options.js?v=e23f4b08"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    
+    
+     
+        <script src="_static/jquery.cookie.js"></script>
+    
+
+    
+     
+        <script src="_static/cloud.base.js"></script>
+    
+
+    
+     
+        <script src="_static/cloud.js"></script>
+    
+
+    <link rel="icon" href="_static/favicon-psi4.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="General layout of the core: where new C++ code should live" href="prog_tour.html" />
+    <link rel="prev" title="Developer Tools" href="prog_tools.html" /> 
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head><body>
+    <div class="relbar-top">
+        
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">Index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> &nbsp; &nbsp;</li>
+        <li class="right" >
+          <a href="prog_tour.html" title="General layout of the core: where new C++ code should live"
+             accesskey="N"><i class="fa fa-long-arrow-right fa-lg"></i></a> &nbsp; &nbsp;</li>
+        <li class="right" >
+          <a href="prog_tools.html" title="Developer Tools"
+             accesskey="P"><i class="fa fa-long-arrow-left fa-lg"></i></a> &nbsp; &nbsp;</li>
+        <li class="right" >
+          <a href="index.html" title="Table Of Contents"
+             accesskey="C"><i class="fa fa-book fa-lg"></i></a> &nbsp; &nbsp;</li>
+    <li><a href="http://psicode.org/"><i class="fa fa-home fa-lg"></i></a></li>
+    <li><a href="http://github.com/psi4/psi4"><i class="fa fa-github fa-lg"></i></a></li>
+    <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
+    <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/prog_lsp.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
+    <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
+    <li><a href="http://github.com/psi4/psi4/tree/595049b">1.12a1.dev77</a></li>
+    <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
+    <li class="nav-item nav-item-0"><a href="index.html">
+        <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
+        </a><i class="fa fa-angle-double-right" style="color: #a2a7b3; text-shadow: none;"></i></li>
+
+          <li class="nav-item nav-item-1"><a href="prog_intro.html" >Introduction to Programming in <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span></a><i class="fa fa-angle-double-right" style="color: #a2a7b3; text-shadow: none;"></i></li>
+          <li class="nav-item nav-item-2"><a href="prog_tools.html" accesskey="U">Developer Tools</a><i class="fa fa-angle-double-right" style="color: #a2a7b3; text-shadow: none;"></i></li>
+        <li class="nav-item nav-item-this"><a href="">C++ code navigation with the clangd language server</a></li> 
+      </ul>
+    </div>
+    </div>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="c-code-navigation-with-the-clangd-language-server">
+<span id="sec-prog-lsp"></span><h1>C++ code navigation with the clangd language server<a class="headerlink" href="#c-code-navigation-with-the-clangd-language-server" title="Link to this heading">¶</a></h1>
+<p><em>Section author: <a class="reference external" href="mailto:50717545+Awallace3&#37;&#52;&#48;users&#46;noreply&#46;github&#46;com">Austin Wallace</a></em></p>
+<p><em>Section author: <a class="reference external" href="mailto:nwgllspe&#37;&#52;&#48;memphis&#46;edu">Nathan Gillispie</a></em></p>
+<p>Code editor features like go-to-definition, find-references, hover
+documentation, and live diagnostics are provided by a <em>language server</em>, a
+separate program that analyzes the code and answers the editor’s queries. For
+C++, the language server must know exactly how each source file is compiled:
+which flags, which defines, and which include directories. CMake records this
+for every <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> source file in a file named <code class="docutils literal notranslate"><span class="pre">compile_commands.json</span></code>. When
+a language server cannot find that file, it falls back to guessing. For a codebase
+the size of <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span>, that fallback behavior yields poor results (e.g. slow and
+CPU-intensive searches or spurious diagnostics). Pointing the language server
+at <code class="docutils literal notranslate"><span class="pre">compile_commands.json</span></code> is the single most important step in getting
+reliable C++ code navigation.</p>
+<p>For <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span>, configuring the language server has some steps you may not expect.
+This page sets up <a class="reference external" href="https://clangd.llvm.org/">clangd</a>, the LLVM project’s
+C++ language server, using the compilation database from a <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> build.
+Sections <a class="reference internal" href="#sec-lsp-install"><span class="std std-ref">1</span></a> through <a class="reference internal" href="#sec-lsp-trouble"><span class="std std-ref">5</span></a>
+configure clangd itself and apply to any editor that speaks the Language
+Server Protocol. Section <a class="reference internal" href="#sec-lsp-neovim"><span class="std std-ref">6</span></a> gives the editor
+configuration for Neovim, the setup tested here. Section <a class="reference internal" href="#sec-lsp-python"><span class="std std-ref">7</span></a> is optional: it generates type stubs so that Python language
+servers can see the compiled <code class="docutils literal notranslate"><span class="pre">psi4.core</span></code> module.</p>
+<p>Tested on Arch Linux with Neovim 0.11.6 and clangd 22.1.8.</p>
+<section id="install-clangd">
+<span id="sec-lsp-install"></span><h2>1. Install clangd<a class="headerlink" href="#install-clangd" title="Link to this heading">¶</a></h2>
+<p>Any reasonably recent clangd works. You do not need a conda-installed one.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Arch</span>
+sudo<span class="w"> </span>pacman<span class="w"> </span>-S<span class="w"> </span>clang<span class="w">            </span><span class="c1"># provides /usr/bin/clangd</span>
+<span class="c1"># Debian/Ubuntu</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>clangd
+<span class="c1"># conda, if you prefer to keep it in the environment</span>
+conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>clang-tools
+</pre></div>
+</div>
+<p>A system clangd works with a conda-compiled build. <code class="docutils literal notranslate"><span class="pre">compile_commands.json</span></code>
+records the compiler by its full, target-prefixed path (e.g.,
+<code class="docutils literal notranslate"><span class="pre">$CONDA_PREFIX/bin/x86_64-conda-linux-gnu-c++</span></code>), and clangd uses that path to
+locate the conda toolchain’s standard-library headers.</p>
+</section>
+<section id="generate-compile-commands-json">
+<span id="sec-lsp-ccdb"></span><h2>2. Generate <code class="docutils literal notranslate"><span class="pre">compile_commands.json</span></code><a class="headerlink" href="#generate-compile-commands-json" title="Link to this heading">¶</a></h2>
+<p><span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span>’s CMake generates <code class="docutils literal notranslate"><span class="pre">compile_commands.json</span></code> by default; it contains
+one entry for each <code class="docutils literal notranslate"><span class="pre">psi4/src/**/*.cc</span></code> file, with the full compile command.</p>
+<p>We recommend configuring with CMake unity builds turned off. With unity builds
+on, source files are compiled in concatenated batches, so a <code class="docutils literal notranslate"><span class="pre">.cc</span></code> file that
+is missing an <code class="docutils literal notranslate"><span class="pre">#include</span></code> can still compile, and the language server’s view
+of that file will not match what you are editing.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>objdir<span class="w"> </span>-G<span class="w"> </span>Ninja<span class="w"> </span>-Dpsi4_CMAKE_UNITY_BUILD<span class="o">=</span>OFF<span class="w"> </span>-Dpsi4_l2intf_UNITY_BUILD_BATCH_SIZE<span class="o">=</span><span class="m">1</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>objdir
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">cmake</span></code> from inside the same activated environment you build in.</p>
+<p><strong>Psi4 is a superbuild, so the compilation database is not at the top of the objdir.</strong> It
+is written only for the core project, at</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">objdir</span><span class="o">&gt;/</span><span class="n">psi4</span><span class="o">-</span><span class="n">core</span><span class="o">-</span><span class="n">prefix</span><span class="o">/</span><span class="n">src</span><span class="o">/</span><span class="n">psi4</span><span class="o">-</span><span class="n">core</span><span class="o">-</span><span class="n">build</span><span class="o">/</span><span class="n">compile_commands</span><span class="o">.</span><span class="n">json</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">&lt;objdir&gt;</span></code> is the build directory passed to <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-B</span></code>. With unity
+builds off, it covers the ~1200 psi4-core translation units. Bundled externals
+under <code class="docutils literal notranslate"><span class="pre">external/</span></code> are not included; their installed headers are still found
+through the <code class="docutils literal notranslate"><span class="pre">-isystem</span></code> flags recorded in the database.</p>
+<p>Optionally, symlink the database into the repository root, where clangd looks
+for it by default:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ln<span class="w"> </span>-sfn<span class="w"> </span><span class="s2">"&lt;objdir&gt;/psi4-core-prefix/src/psi4-core-build/compile_commands.json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>compile_commands.json
+</pre></div>
+</div>
+<p>CMake updates the database in place when the build configuration changes, so
+the symlink needs recreating only when you switch build directories.</p>
+</section>
+<section id="add-clangd-to-the-psi4-root">
+<span id="sec-lsp-clangd"></span><h2>3. Add <code class="docutils literal notranslate"><span class="pre">.clangd</span></code> to the Psi4 root<a class="headerlink" href="#add-clangd-to-the-psi4-root" title="Link to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">.clangd</span></code> file configures clangd for the project (see the <a class="reference external" href="https://clangd.llvm.org/config">full list of
+options</a>). Two settings matter here:
+<code class="docutils literal notranslate"><span class="pre">CompilationDatabase</span></code> tells clangd where <code class="docutils literal notranslate"><span class="pre">compile_commands.json</span></code> is, and
+<code class="docutils literal notranslate"><span class="pre">CommentFormat:</span> <span class="pre">Doxygen</span></code> renders <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span>’s Doxygen-style comments as
+formatted hover documentation. If you made the root symlink above, use</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">CompileFlags</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">CompilationDatabase</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+<span class="nt">Documentation</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">CommentFormat</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Doxygen</span>
+</pre></div>
+</div>
+<p>Otherwise, name the directory explicitly:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">CompileFlags</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">CompilationDatabase</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;objdir&gt;/psi4-core-prefix/src/psi4-core-build</span>
+<span class="nt">Documentation</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">CommentFormat</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Doxygen</span>
+</pre></div>
+</div>
+<p>Relative paths in <code class="docutils literal notranslate"><span class="pre">.clangd</span></code> are resolved against the location of the
+<code class="docutils literal notranslate"><span class="pre">.clangd</span></code> file, not the editor’s working directory. As a result, clangd
+behaves identically whether you open your editor at the repository root or in a
+subdirectory such as <code class="docutils literal notranslate"><span class="pre">psi4/src</span></code>. Also, <code class="docutils literal notranslate"><span class="pre">.clangd</span></code>, <code class="docutils literal notranslate"><span class="pre">compile_commands.json</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">.cache/</span></code> can be copied unchanged into other git worktrees.</p>
+</section>
+<section id="verify-the-setup">
+<span id="sec-lsp-verify"></span><h2>4. Verify the setup<a class="headerlink" href="#verify-the-setup" title="Link to this heading">¶</a></h2>
+<p>Before configuring an editor, check that clangd finds the database and can
+parse a file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>clangd<span class="w"> </span>--check<span class="o">=</span>psi4/src/psi4/libmints/molecule.cc
+</pre></div>
+</div>
+<p>Look for the line</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Loaded</span> <span class="n">compilation</span> <span class="n">database</span> <span class="kn">from</span><span class="w"> </span><span class="nn">...</span><span class="o">/</span><span class="n">psi4</span><span class="o">-</span><span class="n">core</span><span class="o">-</span><span class="n">build</span><span class="o">/</span><span class="n">compile_commands</span><span class="o">.</span><span class="n">json</span>
+</pre></div>
+</div>
+<p>If you instead see <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">find</span> <span class="pre">compilation</span> <span class="pre">database</span></code>, clangd has fallen
+back to guessing, and the results will be poor; revisit
+<a class="reference internal" href="#sec-lsp-ccdb"><span class="std std-ref">step 2</span></a> and <a class="reference internal" href="#sec-lsp-clangd"><span class="std std-ref">step 3</span></a>.</p>
+<p><strong>The error count on the last line may be ignored.</strong> Real problems appear as
+<code class="docutils literal notranslate"><span class="pre">error:</span></code> or <code class="docutils literal notranslate"><span class="pre">fatal</span> <span class="pre">error:</span></code> lines. On a healthy file, <code class="docutils literal notranslate"><span class="pre">--check</span></code> can still
+report something like <code class="docutils literal notranslate"><span class="pre">All</span> <span class="pre">checks</span> <span class="pre">completed,</span> <span class="pre">43</span> <span class="pre">errors</span></code>, because the count
+includes failures of clangd’s trial “Extract to Function” refactorings.</p>
+<p>Once an editor starts clangd, it indexes all translation units in the
+background, writing the index to <code class="docutils literal notranslate"><span class="pre">.cache/clangd/index</span></code> at the project root
+(~19 MB for <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span>). This takes a few minutes. Hover, diagnostics, and
+navigation within a file work immediately; go-to-definition and
+find-references across files become complete once indexing finishes.</p>
+</section>
+<section id="troubleshooting">
+<span id="sec-lsp-trouble"></span><h2>5. Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
+<p>The fixes below are clangd command-line options or environment changes. How to
+pass them depends on your editor; for Neovim, add them to <code class="docutils literal notranslate"><span class="pre">cmd</span></code> in
+<a class="reference internal" href="#sec-lsp-neovim"><span class="std std-ref">step 6</span></a>.</p>
+<p><strong>Headers not found / &lt;vector&gt; missing.</strong> clangd could not locate the
+toolchain from the compiler path in the database, usually because the database
+records a bare <code class="docutils literal notranslate"><span class="pre">c++</span></code> or <code class="docutils literal notranslate"><span class="pre">cc</span></code>. Allow clangd to run the real compiler to
+query its system include paths:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>--query-driver=/usr/bin/g++,$CONDA_PREFIX/bin/x86_64-conda-linux-gnu-c++
+</pre></div>
+</div>
+<p>This is unnecessary when the database records the target-prefixed conda
+compiler.</p>
+<p><strong>clangd crashes or fails to start inside an activated conda environment.</strong> A
+system clangd will load conda’s LLVM libraries if <code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code> points
+into the environment. Check with <code class="docutils literal notranslate"><span class="pre">ldd</span> <span class="pre">$(which</span> <span class="pre">clangd)</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">LLVM</span></code>; if it
+resolves to <code class="docutils literal notranslate"><span class="pre">$CONDA_PREFIX/lib/libLLVM.so.*</span></code> rather than <code class="docutils literal notranslate"><span class="pre">/usr/lib</span></code>, either
+start your editor outside the environment or launch clangd with
+<code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code> unset (<code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">-u</span> <span class="pre">LD_LIBRARY_PATH</span> <span class="pre">/usr/bin/clangd</span> <span class="pre">...</span></code>).</p>
+<p><strong>Completions look plausible but wrong; diagnostics reference the wrong
+flags.</strong> The database is stale. Confirm the root symlink still resolves
+(<code class="docutils literal notranslate"><span class="pre">readlink</span> <span class="pre">-f</span> <span class="pre">compile_commands.json</span></code>), and rebuild if the objdir is gone.</p>
+<p><strong>Do not pass a relative --compile-commands-dir.</strong> It is resolved against the
+editor’s working directory, and an invalid path silently falls back to
+searching parent directories. Prefer <code class="docutils literal notranslate"><span class="pre">.clangd</span></code>. Note that the command-line
+flag overrides <code class="docutils literal notranslate"><span class="pre">CompilationDatabase</span></code> if both are set.</p>
+</section>
+<section id="configure-neovim-0-11">
+<span id="sec-lsp-neovim"></span><h2>6. Configure Neovim (&gt;= 0.11)<a class="headerlink" href="#configure-neovim-0-11" title="Link to this heading">¶</a></h2>
+<p>Neovim 0.11 includes a built-in LSP client configured with
+<code class="docutils literal notranslate"><span class="pre">vim.lsp.config</span></code>. (Earlier versions can use the external <code class="docutils literal notranslate"><span class="pre">nvim-lspconfig</span></code>
+plugin.)</p>
+<div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="nv">vim</span><span class="p">.</span><span class="py">lsp</span><span class="p">.</span><span class="nf">config</span><span class="p">(</span><span class="s2">"clangd"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nv">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"clangd"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"-j=8"</span><span class="p">,</span><span class="w">                              </span><span class="c1">-- threads for background indexing</span>
+<span class="w">    </span><span class="s2">"--background-index-priority=low"</span><span class="p">,</span><span class="w">   </span><span class="c1">-- plz don't explode my CPU on first index</span>
+<span class="w">    </span><span class="s2">"--header-insertion=never"</span><span class="p">,</span><span class="w">          </span><span class="c1">-- don't insert #includes with completions</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nv">filetypes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"c"</span><span class="p">,</span><span class="w"> </span><span class="s2">"cpp"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nv">root_markers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">".clangd"</span><span class="p">,</span><span class="w"> </span><span class="s2">"compile_commands.json"</span><span class="p">,</span><span class="w"> </span><span class="s2">".git"</span><span class="w"> </span><span class="p">},</span>
+<span class="p">})</span>
+
+<span class="nv">vim</span><span class="p">.</span><span class="py">lsp</span><span class="p">.</span><span class="nf">enable</span><span class="p">(</span><span class="s2">"clangd"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Give <code class="docutils literal notranslate"><span class="pre">cmd</span></code> an absolute path to clangd if it is not on <span class="target" id="index-0"></span><a class="reference internal" href="external.html#envvar-PATH"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">PATH</span></code></a> when
+Neovim starts. Keep all three root markers: with only <code class="docutils literal notranslate"><span class="pre">.clangd</span></code>, a checkout
+that lacks that file gets no project root, and clangd runs in single-file
+mode. (<code class="docutils literal notranslate"><span class="pre">.git</span></code> is a <em>file</em> in git worktrees; marker matching handles that.)</p>
+<p>To confirm that clangd loaded the database from within Neovim, look for the
+<code class="docutils literal notranslate"><span class="pre">Loaded</span> <span class="pre">compilation</span> <span class="pre">database</span></code> line of <a class="reference internal" href="#sec-lsp-verify"><span class="std std-ref">step 4</span></a> in
+<code class="docutils literal notranslate"><span class="pre">:LspLog</span></code>.</p>
+<section id="keymaps">
+<h3>Keymaps<a class="headerlink" href="#keymaps" title="Link to this heading">¶</a></h3>
+<p>Neovim 0.11 binds most LSP actions by default when a server attaches: <code class="docutils literal notranslate"><span class="pre">K</span></code>
+(hover), <code class="docutils literal notranslate"><span class="pre">grn</span></code> (rename), <code class="docutils literal notranslate"><span class="pre">gra</span></code> (code action), <code class="docutils literal notranslate"><span class="pre">grr</span></code> (references),
+<code class="docutils literal notranslate"><span class="pre">gri</span></code> (implementation), <code class="docutils literal notranslate"><span class="pre">gO</span></code> (document symbols), and <code class="docutils literal notranslate"><span class="pre">[d</span></code> / <code class="docutils literal notranslate"><span class="pre">]d</span></code>
+(previous/next diagnostic). Add whatever else you want, for example:</p>
+<div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="nv">vim</span><span class="p">.</span><span class="py">api</span><span class="p">.</span><span class="nf">nvim_create_autocmd</span><span class="p">(</span><span class="s2">"LspAttach"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nv">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">vim</span><span class="p">.</span><span class="py">api</span><span class="p">.</span><span class="nf">nvim_create_augroup</span><span class="p">(</span><span class="s2">"UserLspConfig"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">clear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">  </span><span class="nv">callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">ev</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">opts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">ev</span><span class="p">.</span><span class="py">buf</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nv">vim</span><span class="p">.</span><span class="py">keymap</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gd"</span><span class="p">,</span><span class="w"> </span><span class="nv">vim</span><span class="p">.</span><span class="py">lsp</span><span class="p">.</span><span class="py">buf</span><span class="p">.</span><span class="py">definition</span><span class="p">,</span>
+<span class="w">      </span><span class="nv">vim</span><span class="p">.</span><span class="nf">tbl_extend</span><span class="p">(</span><span class="s2">"force"</span><span class="p">,</span><span class="w"> </span><span class="nv">opts</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">desc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Go to definition"</span><span class="w"> </span><span class="p">}))</span>
+<span class="w">    </span><span class="nv">vim</span><span class="p">.</span><span class="py">keymap</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gl"</span><span class="p">,</span><span class="w"> </span><span class="nv">vim</span><span class="p">.</span><span class="py">diagnostic</span><span class="p">.</span><span class="py">open_float</span><span class="p">,</span>
+<span class="w">      </span><span class="nv">vim</span><span class="p">.</span><span class="nf">tbl_extend</span><span class="p">(</span><span class="s2">"force"</span><span class="p">,</span><span class="w"> </span><span class="nv">opts</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">desc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Show line diagnostics"</span><span class="w"> </span><span class="p">}))</span>
+<span class="w">    </span><span class="nv">vim</span><span class="p">.</span><span class="py">keymap</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span><span class="w"> </span><span class="s2">"dl"</span><span class="p">,</span><span class="w"> </span><span class="nv">vim</span><span class="p">.</span><span class="py">diagnostic</span><span class="p">.</span><span class="py">setloclist</span><span class="p">,</span>
+<span class="w">      </span><span class="nv">vim</span><span class="p">.</span><span class="nf">tbl_extend</span><span class="p">(</span><span class="s2">"force"</span><span class="p">,</span><span class="w"> </span><span class="nv">opts</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">desc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Open diagnostic list"</span><span class="w"> </span><span class="p">}))</span>
+<span class="w">  </span><span class="kr">end</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="optional-python-completion-for-the-compiled-psi4-core-module">
+<span id="sec-lsp-python"></span><h2>7. Optional: Python completion for the compiled <code class="docutils literal notranslate"><span class="pre">psi4.core</span></code> module<a class="headerlink" href="#optional-python-completion-for-the-compiled-psi4-core-module" title="Link to this heading">¶</a></h2>
+<p>clangd covers only C++. On the Python side, <code class="docutils literal notranslate"><span class="pre">psi4.core</span></code> is a compiled
+pybind11 extension (a shared object), so a Python language server sees no
+methods, signatures, or docstrings for it. The fix is a set of Python type
+stubs (<code class="docutils literal notranslate"><span class="pre">.pyi</span></code>) generated from the built extension. The steps below use
+<a class="reference external" href="https://docs.basedpyright.com/">basedpyright</a> as the Python language
+server.</p>
+<section id="generate-stubs-with-pybind11-stubgen">
+<h3>Generate stubs with pybind11-stubgen<a class="headerlink" href="#generate-stubs-with-pybind11-stubgen" title="Link to this heading">¶</a></h3>
+<p>Build <code class="docutils literal notranslate"><span class="pre">psi4-core</span></code> first so that <code class="docutils literal notranslate"><span class="pre">&lt;objdir&gt;/stage/lib/psi4/core*.so</span></code> exists.
+Using the same Python interpreter that CMake selected for the build, install
+the tools:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pybind11-stubgen<span class="w"> </span>basedpyright
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pybind11-stubgen</span></code> runs <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">psi4.core</span></code>, which loads the full <code class="docutils literal notranslate"><span class="pre">psi4</span></code>
+package, so the staged tree must be on <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code>. As in
+<a class="reference internal" href="add_tests.html#faq-add-tests"><span class="std std-ref">Test Suite</span></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">eval</span><span class="w"> </span><span class="k">$(</span>&lt;objdir&gt;/stage/bin/psi4<span class="w"> </span>--psiapi<span class="k">)</span>
+</pre></div>
+</div>
+<p>If the import fails with a datadir error, set <code class="docutils literal notranslate"><span class="pre">PSIDATADIR</span></code> explicitly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PSIDATADIR</span><span class="o">=</span><span class="s2">"&lt;objdir&gt;/stage/share/psi4"</span>
+</pre></div>
+</div>
+<p>Generate the stubs beside the extension:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pybind11-stubgen<span class="w"> </span>-o<span class="w"> </span><span class="s2">"&lt;objdir&gt;/stage/lib"</span><span class="w"> </span>psi4.core
+</pre></div>
+</div>
+<p>This writes <code class="docutils literal notranslate"><span class="pre">&lt;objdir&gt;/stage/lib/psi4/core.pyi</span></code>. <strong>Re-run it after changing
+any C++ bindings.</strong> Alternatively, to keep the stubs out of the build tree,
+write them to <code class="docutils literal notranslate"><span class="pre">.typings/</span></code> at the repository root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pybind11-stubgen<span class="w"> </span>-o<span class="w"> </span>.typings<span class="w"> </span>psi4.core
+</pre></div>
+</div>
+<p>The stubs describe only the API exported by pybind11. Attributes that
+<span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> attaches to <code class="docutils literal notranslate"><span class="pre">psi4.core</span></code> classes at import time from Python (common
+in <code class="docutils literal notranslate"><span class="pre">python_helpers.py</span></code> and the NumPy helpers on <code class="docutils literal notranslate"><span class="pre">Matrix</span></code>) do not appear in
+them.</p>
+</section>
+<section id="point-basedpyright-at-the-stubs">
+<h3>Point basedpyright at the stubs<a class="headerlink" href="#point-basedpyright-at-the-stubs" title="Link to this heading">¶</a></h3>
+<p>Add a <code class="docutils literal notranslate"><span class="pre">pyrightconfig.json</span></code> at the repository root. With the stubs beside
+the extension, the staged path is all basedpyright needs:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"extraPaths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;objdir&gt;/stage/lib"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"typeCheckingMode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"basic"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>If the stubs are in <code class="docutils literal notranslate"><span class="pre">.typings/</span></code>, also add <code class="docutils literal notranslate"><span class="pre">&quot;stubPath&quot;:</span> <span class="pre">&quot;.typings&quot;</span></code>.</p>
+<p>In Neovim, enable basedpyright alongside clangd
+(<code class="docutils literal notranslate"><span class="pre">vim.lsp.enable(&quot;basedpyright&quot;)</span></code>, with a <code class="docutils literal notranslate"><span class="pre">vim.lsp.config</span></code> entry as in
+<a class="reference internal" href="#sec-lsp-neovim"><span class="std std-ref">step 6</span></a>). After regenerating the stubs, run
+<code class="docutils literal notranslate"><span class="pre">:LspRestart</span></code> so the server re-reads them.</p>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <p class="logo"><a href="index.html">
+    <img class="logo" src="_static/psi4square.png" alt="Logo"/>
+  </a></p>
+<div id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <div><input type="text" name="q" placeholder="&#xF002;" style="font-family:FontAwesome, Ariel"
+                                       aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/></div>
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script><div class="sphinx-toc sphinxlocaltoc">
+    <h3><a href="index.html">table of contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">C++ code navigation with the clangd language server</a><ul>
+<li><a class="reference internal" href="#install-clangd">1. Install clangd</a></li>
+<li><a class="reference internal" href="#generate-compile-commands-json">2. Generate <code class="docutils literal notranslate"><span class="pre">compile_commands.json</span></code></a></li>
+<li><a class="reference internal" href="#add-clangd-to-the-psi4-root">3. Add <code class="docutils literal notranslate"><span class="pre">.clangd</span></code> to the Psi4 root</a></li>
+<li><a class="reference internal" href="#verify-the-setup">4. Verify the setup</a></li>
+<li><a class="reference internal" href="#troubleshooting">5. Troubleshooting</a></li>
+<li><a class="reference internal" href="#configure-neovim-0-11">6. Configure Neovim (&gt;= 0.11)</a><ul>
+<li><a class="reference internal" href="#keymaps">Keymaps</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#optional-python-completion-for-the-compiled-psi4-core-module">7. Optional: Python completion for the compiled <code class="docutils literal notranslate"><span class="pre">psi4.core</span></code> module</a><ul>
+<li><a class="reference internal" href="#generate-stubs-with-pybind11-stubgen">Generate stubs with pybind11-stubgen</a></li>
+<li><a class="reference internal" href="#point-basedpyright-at-the-stubs">Point basedpyright at the stubs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+        </div>
+      </div>
+    
+    
+        <div class="sidebar-toggle-group no-js">
+            
+            <button class="sidebar-toggle" id="sidebar-hide" title="Hide the sidebar menu">
+                 «
+                <span class="show-for-small">hide menu</span>
+                
+            </button>
+            <button class="sidebar-toggle" id="sidebar-show" title="Show the sidebar menu">
+                
+                <span class="show-for-small">menu</span>
+                <span class="hide-for-small">sidebar</span>
+                 »
+            </button>
+        </div>
+    
+      <div class="clearer"></div>
+    </div>
+    <div class="relbar-bottom">
+        
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >Index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> &nbsp; &nbsp;</li>
+        <li class="right" >
+          <a href="prog_tour.html" title="General layout of the core: where new C++ code should live"
+             ><i class="fa fa-long-arrow-right fa-lg"></i></a> &nbsp; &nbsp;</li>
+        <li class="right" >
+          <a href="prog_tools.html" title="Developer Tools"
+             ><i class="fa fa-long-arrow-left fa-lg"></i></a> &nbsp; &nbsp;</li>
+        <li class="right" >
+          <a href="index.html" title="Table Of Contents"
+             ><i class="fa fa-book fa-lg"></i></a> &nbsp; &nbsp;</li>
+    <li><a href="http://psicode.org/"><i class="fa fa-home fa-lg"></i></a></li>
+    <li><a href="http://github.com/psi4/psi4"><i class="fa fa-github fa-lg"></i></a></li>
+    <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
+    <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/prog_lsp.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
+    <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
+    <li><a href="http://github.com/psi4/psi4/tree/595049b">1.12a1.dev77</a></li>
+    <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
+    <li class="nav-item nav-item-0"><a href="index.html">
+        <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
+        </a><i class="fa fa-angle-double-right" style="color: #a2a7b3; text-shadow: none;"></i></li>
+
+          <li class="nav-item nav-item-1"><a href="prog_intro.html" >Introduction to Programming in <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span></a><i class="fa fa-angle-double-right" style="color: #a2a7b3; text-shadow: none;"></i></li>
+          <li class="nav-item nav-item-2"><a href="prog_tools.html" >Developer Tools</a><i class="fa fa-angle-double-right" style="color: #a2a7b3; text-shadow: none;"></i></li>
+        <li class="nav-item nav-item-this"><a href="">C++ code navigation with the clangd language server</a></li> 
+      </ul>
+    </div>
+    </div>
+
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2007-2026, The Psi4 Project.
+      Last updated on Saturday, 05 December 2026 07:58PM.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
+    </div>
+    <!-- cloud_sptheme 1.4 -->
+  </body>
+</html>
