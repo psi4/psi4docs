@@ -46,7 +46,7 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" type="text/css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noticia+Text:400,i,b,bi|Open+Sans:400,i,b,bi|Roboto+Mono:400,i,b,bi&amp;display=swap" type="text/css" />
     
-    <script src="_static/documentation_options.js?v=1cdcc122"></script>
+    <script src="_static/documentation_options.js?v=543b94a1"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -101,7 +101,7 @@
     <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
     <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/dlpnomp2.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
-    <li><a href="http://github.com/psi4/psi4/tree/ef49234">1.12a1.dev103</a></li>
+    <li><a href="http://github.com/psi4/psi4/tree/105fd4d">1.12a1.dev104</a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
     <li class="nav-item nav-item-0"><a href="index.html">
         <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
@@ -205,22 +205,67 @@ e_{ij} &amp;= \sum_{a, b}((ia|jb) + R_{ij}^{ab})(2t_{ij}^{ab} - t_{ij}^{ba}).\en
 <p>The error in <span class="math notranslate nohighlight">\(E^{(2)}\)</span> scales quadratically with the error in the amplitudes.</p>
 <p>No local approximations have been made so far, and this iterative approach can
 be used to exactly determine <span class="math notranslate nohighlight">\(E^{(2)}\)</span> with <span class="math notranslate nohighlight">\({\cal O}(N^5)\)</span> cost.
-In DLPNO-MP2, the first local approximation is to screen distant, non-interacting
-orbital pairs <code class="docutils literal notranslate"><span class="pre">ij</span></code>. Orbital pairs are screened if below both an overlap criteria:</p>
+In DLPNO-MP2, the first local approximation is to screen distant occupied
+orbital pairs <code class="docutils literal notranslate"><span class="pre">ij</span></code>. Screening an off-diagonal pair requires <strong>both</strong> a
+differential overlap of at most <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_DO_IJ-DLPNO"><span class="xref std std-term">T_CUT_DO_IJ</span></a> and an estimated
+pair energy whose magnitude is at most <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_PRE-DLPNO"><span class="xref std std-term">T_CUT_PRE</span></a>.
+Diagonal pairs are always retained. For sufficiently large systems, the
+number of pairs entering the local MP2 equations grows linearly with system size.</p>
+<p>The differential overlap is</p>
 <div class="math notranslate nohighlight" id="equation-differential-overlap-integral">
-<span class="eqno">(4)<a class="headerlink" href="#equation-differential-overlap-integral" title="Link to this equation">¶</a></span>\[DOI_{ij} \equiv \sqrt{\int d\mathbf{r} | \chi_{i}(\mathbf{r}) | ^{2} | \chi_{j}(\mathbf{r}) | ^{2}},\]</div>
-<p>and a pair energy estimate:</p>
+<span class="eqno">(4)<a class="headerlink" href="#equation-differential-overlap-integral" title="Link to this equation">¶</a></span>\[DOI_{ij} \equiv \sqrt{\int d\mathbf{r}\, |\chi_i(\mathbf{r})|^2 |\chi_j(\mathbf{r})|^2}.\]</div>
+<p>The pair energy estimate used for screening is</p>
 <div class="math notranslate nohighlight" id="equation-dipole-approximation">
-<span class="eqno">(5)<a class="headerlink" href="#equation-dipole-approximation" title="Link to this equation">¶</a></span>\[e_{ij}^{approx} = -\frac{4}{R^{6}} \sum_{a_{i} \in [i],b_{j} \in [j]} \frac{ (2 \langle i | \mathbf{r} | a_{i} \rangle \langle j | \mathbf{r} | b_{j} \rangle)^{2}}{\epsilon_{a_{i}} + \epsilon_{b_{j}} - f_{ii} - f_{jj}},\]</div>
-<p>in which small domains of virtual orbitals are used for each local MO. As a
-result, an asymptotically linear number of <code class="docutils literal notranslate"><span class="pre">ij</span></code> pairs enter the local MP2
-equations, and the approximate pair energy of neglected pairs is added to
-the final energy.</p>
+<span class="eqno">(5)<a class="headerlink" href="#equation-dipole-approximation" title="Link to this equation">¶</a></span>\[\widetilde{e}_{ij}^{\mathrm{pre}} = -\frac{4}{R_{ij}^{6}}
+\sum_{a_i \in [i], b_j \in [j]}
+\frac{\left(2\langle i|\mathbf{r}|a_i\rangle \cdot
+\langle j|\mathbf{r}|b_j\rangle\right)^2}
+{\epsilon_{a_i} + \epsilon_{b_j} - f_{ii} - f_{jj}}.\]</div>
+<p>Both dipole estimates use small virtual domains <span class="math notranslate nohighlight">\([i]\)</span> and <span class="math notranslate nohighlight">\([j]\)</span>.
+For each localized occupied orbital <span class="math notranslate nohighlight">\(i\)</span>, <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> selects atoms
+with at least one projected atomic orbital (PAO) <span class="math notranslate nohighlight">\(u\)</span> for which
+<span class="math notranslate nohighlight">\(DOI_{iu}\)</span> exceeds <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_DO_PRE-DLPNO"><span class="xref std std-term">T_CUT_DO_PRE</span></a>. All PAOs on these atoms
+form the PAO domain of <span class="math notranslate nohighlight">\(i\)</span> for prescreening. Orthogonalizing and
+canonicalizing this domain gives the virtual orbitals in <span class="math notranslate nohighlight">\([i]\)</span>.
+The explicit local MP2 calculation uses <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_DO-DLPNO"><span class="xref std std-term">T_CUT_DO</span></a> for PAO selection.</p>
+<p>The orbital center is <span class="math notranslate nohighlight">\(\mathbf{R}_i = \langle i|\mathbf{r}|i\rangle\)</span>.
+The distance between centers is <span class="math notranslate nohighlight">\(R_{ij}=|\mathbf{R}_i-\mathbf{R}_j|\)</span>,
+and <span class="math notranslate nohighlight">\(\widehat{\mathbf{R}}_{ij}\)</span> is the unit vector along their separation.</p>
+<p>For screened pairs, the energy correction uses the orientation-dependent
+dipole approximation to the Coulomb integral,</p>
+<div class="math notranslate nohighlight" id="equation-dipole-pair-integral">
+<span class="eqno">(6)<a class="headerlink" href="#equation-dipole-pair-integral" title="Link to this equation">¶</a></span>\[(ia_i|jb_j)_{\mathrm{dip}} = \frac{1}{R_{ij}^3}\Big[
+\langle i|\mathbf{r}|a_i\rangle \cdot \langle j|\mathbf{r}|b_j\rangle
+- 3 \langle i|\mathbf{r}\cdot\widehat{\mathbf{R}}_{ij}|a_i\rangle
+    \langle j|\mathbf{r}\cdot\widehat{\mathbf{R}}_{ij}|b_j\rangle \Big].\]</div>
+<p>In the semicanonical approximation, dropping the occupied-orbital couplings
+and setting the residual in Eq. <a class="reference internal" href="#equation-residual">(2)</a> to zero gives
+<span class="math notranslate nohighlight">\(t_{ij}^{ab}=-(ia|jb)/(\epsilon_a+\epsilon_b-f_{ii}-f_{jj})\)</span>.
+Neglecting exchange between distant orbitals leaves the direct term
+in Eq. <a class="reference internal" href="#equation-energy">(3)</a> with a factor of two for each ordered pair. Using
+the dipole integral gives</p>
+<div class="math notranslate nohighlight" id="equation-dipole-pair-energy">
+<span class="eqno">(7)<a class="headerlink" href="#equation-dipole-pair-energy" title="Link to this equation">¶</a></span>\[e_{ij}^{\mathrm{dip}} = -2
+\sum_{a_i \in [i], b_j \in [j]}
+\frac{|(ia_i|jb_j)_{\mathrm{dip}}|^2}
+{\epsilon_{a_i} + \epsilon_{b_j} - f_{ii} - f_{jj}}.\]</div>
+<p>Since <span class="math notranslate nohighlight">\(e_{ij}^{\mathrm{dip}} = e_{ji}^{\mathrm{dip}}\)</span>, the energy
+of a unique off-diagonal pair,
+<span class="math notranslate nohighlight">\(\widetilde{e}_{ij}^{\mathrm{dip}} = e_{ij}^{\mathrm{dip}} + e_{ji}^{\mathrm{dip}}\)</span>,
+has a prefactor of <span class="math notranslate nohighlight">\(-4\)</span>. The screening estimate in
+Eq. <a class="reference internal" href="#equation-dipole-approximation">(5)</a> also uses this unique-pair convention.
+The total dipole correction is the sum over screened pairs,</p>
+<div class="math notranslate nohighlight" id="equation-dipole-energy-correction">
+<span class="eqno">(8)<a class="headerlink" href="#equation-dipole-energy-correction" title="Link to this equation">¶</a></span>\[\begin{split}\Delta E_{\mathrm{dip}}
+= \sum_{\substack{i&lt;j\\\mathrm{screened}}}
+  \widetilde{e}_{ij}^{\mathrm{dip}}
+= \frac{1}{2}\sum_{\substack{i\ne j\\\mathrm{screened}}}
+  \widetilde{e}_{ij}^{\mathrm{dip}}.\end{split}\]</div>
 <p>The second major local approximation in DLPNO-MP2 is the truncation of the virtual
 space. Initially, exchange integrals are calculated in the LMO/PAO basis using the
 standard density fitting approach:</p>
 <div class="math notranslate nohighlight" id="equation-exchange">
-<span class="eqno">(6)<a class="headerlink" href="#equation-exchange" title="Link to this equation">¶</a></span>\[(ia|jb) = \sum_{K,L \in [ij]} (ia|K)[\mathbf{J}^{-1}]_{KL}(L|jb)\]</div>
+<span class="eqno">(9)<a class="headerlink" href="#equation-exchange" title="Link to this equation">¶</a></span>\[(ia|jb) = \sum_{K,L \in [ij]} (ia|K)[\mathbf{J}^{-1}]_{KL}(L|jb)\]</div>
 <p>This is done with linear scaling effort by exploiting the locality of the LMOs, PAOs,
 and auxiliary basis functions.
 Solving the iterative local MP2 equations in the LMO/PAO basis requires large PAO
@@ -228,10 +273,10 @@ domains to achieve reasonable accuracy. Instead, the virtual space is transforme
 into the much more compact pair natural orbital representation. The (approximate)
 PNOs diagonalize the virtual-virtual block of the (approximate) MP2 density matrix:</p>
 <div class="math notranslate nohighlight" id="equation-pnos">
-<span class="eqno">(7)<a class="headerlink" href="#equation-pnos" title="Link to this equation">¶</a></span>\[D_{ij}^{ab} = \frac{1}{1 + \delta_{ij}}[\tilde{t}_{ij}^{\dagger}t_{ij} + \tilde{t}_{ij}t_{ij}^{\dagger}]^{ab}\]</div>
+<span class="eqno">(10)<a class="headerlink" href="#equation-pnos" title="Link to this equation">¶</a></span>\[D_{ij}^{ab} = \frac{1}{1 + \delta_{ij}}[\tilde{t}_{ij}^{\dagger}t_{ij} + \tilde{t}_{ij}t_{ij}^{\dagger}]^{ab}\]</div>
 <p>which is constructed from semicanonical amplitudes:</p>
 <div class="math notranslate nohighlight" id="equation-amplitudes">
-<span class="eqno">(8)<a class="headerlink" href="#equation-amplitudes" title="Link to this equation">¶</a></span>\[\begin{split}t_{ij}^{ab}         &amp;= - \frac{(iajb)}{\epsilon_{a} + \epsilon_{b} - \epsilon_{i} - \epsilon_{j}}, \\
+<span class="eqno">(11)<a class="headerlink" href="#equation-amplitudes" title="Link to this equation">¶</a></span>\[\begin{split}t_{ij}^{ab}         &amp;= - \frac{(iajb)}{\epsilon_{a} + \epsilon_{b} - \epsilon_{i} - \epsilon_{j}}, \\
 \tilde{t}_{ij}^{ab} &amp;= 2t_{ij}^{ab} - t_{ij}^{ba}.\end{split}\]</div>
 <p>PNOs with small occupation numbers are discarded, and the local MP2 equations are
 solved in the LMO/PNO basis.</p>
@@ -343,7 +388,7 @@ greater errors relative to valence excitations.</p></li>
     <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
     <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/dlpnomp2.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
-    <li><a href="http://github.com/psi4/psi4/tree/ef49234">1.12a1.dev103</a></li>
+    <li><a href="http://github.com/psi4/psi4/tree/105fd4d">1.12a1.dev104</a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
     <li class="nav-item nav-item-0"><a href="index.html">
         <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
@@ -357,7 +402,7 @@ greater errors relative to valence excitations.</p></li>
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2007-2026, The Psi4 Project.
-      Last updated on Saturday, 26 December 2026 12:29AM.
+      Last updated on Saturday, 26 December 2026 06:08AM.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
     </div>
     <!-- cloud_sptheme 1.4 -->
