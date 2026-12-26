@@ -38,7 +38,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>DLPNO-CCSD(T): Domain-Based Local Pair Natural Orbital CCSD(T)</title>
+    <title>DLPNO Coupled-Cluster Methods Through CCSDTQ</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=88a353b9" />
     <link rel="stylesheet" type="text/css" href="_static/psi4.css?v=5cda37dd" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=fd3f3429" />
@@ -46,7 +46,7 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" type="text/css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noticia+Text:400,i,b,bi|Open+Sans:400,i,b,bi|Roboto+Mono:400,i,b,bi&amp;display=swap" type="text/css" />
     
-    <script src="_static/documentation_options.js?v=f9b24972"></script>
+    <script src="_static/documentation_options.js?v=1cdcc122"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -101,14 +101,14 @@
     <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
     <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/dlpnocc.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
-    <li><a href="http://github.com/psi4/psi4/tree/0a348d4">1.12a1.dev102</a></li>
+    <li><a href="http://github.com/psi4/psi4/tree/ef49234">1.12a1.dev103</a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
     <li class="nav-item nav-item-0"><a href="index.html">
         <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
         </a><i class="fa fa-angle-double-right" style="color: #a2a7b3; text-shadow: none;"></i></li>
 
           <li class="nav-item nav-item-1"><a href="methods.html" accesskey="U">Theoretical Methods: SCF to FCI</a><i class="fa fa-angle-double-right" style="color: #a2a7b3; text-shadow: none;"></i></li>
-        <li class="nav-item nav-item-this"><a href="">DLPNO-CCSD(T): Domain-Based Local Pair Natural Orbital CCSD(T)</a></li> 
+        <li class="nav-item nav-item-this"><a href="">DLPNO Coupled-Cluster Methods Through CCSDTQ</a></li> 
       </ul>
     </div>
     </div>
@@ -119,11 +119,11 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <section id="dlpno-ccsd-t-domain-based-local-pair-natural-orbital-ccsd-t">
-<span id="sec-dlpnocc"></span><span id="index-0"></span><h1>DLPNO-CCSD(T): Domain-Based Local Pair Natural Orbital CCSD(T)<a class="headerlink" href="#dlpno-ccsd-t-domain-based-local-pair-natural-orbital-ccsd-t" title="Link to this heading">¶</a></h1>
+  <section id="dlpno-coupled-cluster-methods-through-ccsdtq">
+<span id="sec-dlpnocc"></span><span id="index-0"></span><h1>DLPNO Coupled-Cluster Methods Through CCSDTQ<a class="headerlink" href="#dlpno-coupled-cluster-methods-through-ccsdtq" title="Link to this heading">¶</a></h1>
 <p><em>Code author: Andy Jiang</em></p>
 <p><em>Section author: Andy Jiang</em></p>
-<p><em>Module:</em> <a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">Keywords</span></a>, <a class="reference internal" href="autodir_psivariables/module__dlpno.html#apdx-dlpno-psivar"><span class="std std-ref">PSI Variables</span></a>, <a class="extlink-source reference external" href="https://github.com/psi4/psi4/blob/master/psi4/src/psi4/dlpno">DLPNOCCSD(T)</a></p>
+<p><em>Module:</em> <a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">Keywords</span></a>, <a class="reference internal" href="autodir_psivariables/module__dlpno.html#apdx-dlpno-psivar"><span class="std std-ref">PSI Variables</span></a>, <a class="extlink-source reference external" href="https://github.com/psi4/psi4/blob/master/psi4/src/psi4/dlpno">DLPNO coupled-cluster methods</a></p>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
 <p>The CCSD(T) method is considered the “gold standard” method of quantum chemistry,
@@ -134,10 +134,11 @@ limits its applicability for larger molecules.</p>
 <p>The domain-based local pair natural orbital (DLPNO)-CCSD(T) approach of Neese and coworkers
 <a class="reference internal" href="bibliography.html#riplinger-2013-034106" id="id1"><span>[Riplinger:2013:034106]</span></a> <a class="reference internal" href="bibliography.html#riplinger-2013-134101" id="id2"><span>[Riplinger:2013:134101]</span></a> <a class="reference internal" href="bibliography.html#riplinger-2016-024109" id="id3"><span>[Riplinger:2016:024109]</span></a>
 <a class="reference internal" href="bibliography.html#guo-2018-011101" id="id4"><span>[Guo:2018:011101]</span></a> uses localized orbitals to exploit molecular sparsity for a linear-scaling approximation
-to canonical CCSD(T). These errors are controllable through user set parameters. Computations on large molecules,
+to canonical CCSD(T). These errors are controllable through user-set parameters. Computations on large molecules,
 such as crambin (636 atoms) <a class="reference internal" href="bibliography.html#riplinger-2013-134101" id="id5"><span>[Riplinger:2013:134101]</span></a> and insulin <a class="reference internal" href="bibliography.html#jiang-2024-082502" id="id6"><span>[Jiang:2024:082502]</span></a> have been performed
 with this algorithm. This algorithm was originally implemented in the ORCA software package, but it
-is now available in <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span>!</p>
+is now available in <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span>. <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> provides DLPNO-CCSD, DLPNO-CCSD(T0),
+DLPNO-CCSD(T), DLPNO-CCSDT, DLPNO-CCSDT(Q0), DLPNO-CCSDT(Q), and DLPNO-CCSDTQ energies.</p>
 <p>For a more comprehensive overview on local correlation and the DLPNO-CCSD(T) algorithm, the reader is referred
 to the <a class="reference internal" href="dlpnomp2.html#sec-dlpnomp2"><span class="std std-ref">DLPNO-MP2</span></a> documentation, and the published work of Jiang et al. describing the
 implementation of DLPNO-CCSD(T) in <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> <a class="reference internal" href="bibliography.html#jiang-2024-082502" id="id7"><span>[Jiang:2024:082502]</span></a>.</p>
@@ -180,14 +181,599 @@ implementation of DLPNO-CCSD(T) in <span style="font-family: Optima, sans-serif;
 </pre></div>
 </div>
 </section>
+<section id="higher-order-dlpno-methods">
+<h2>Higher-Order DLPNO Methods<a class="headerlink" href="#higher-order-dlpno-methods" title="Link to this heading">¶</a></h2>
+<p>Recent work <a class="reference internal" href="bibliography.html#jiang-2025-2386" id="id8"><span>[Jiang:2025:2386]</span></a> <a class="reference internal" href="bibliography.html#jiang-2025-144102" id="id9"><span>[Jiang:2025:144102]</span></a> <a class="reference internal" href="bibliography.html#jiang-2026-2825" id="id10"><span>[Jiang:2026:2825]</span></a> has extended the
+DLPNO framework to coupled-cluster methods beyond CCSD(T). The same locality principles
+used for DLPNO-CCSD(T) are applied to full triples, perturbative quadruples, and full
+quadruples, with local natural-orbital spaces constructed for each significant occupied
+orbital tuple.</p>
+<p>DLPNO-CCSDT, DLPNO-CCSDT(Q), and DLPNO-CCSDTQ do not use <a class="reference internal" href="autodoc_glossary_options_c.html#term-PNO_CONVERGENCE-DLPNO"><span class="xref std std-term">PNO_CONVERGENCE</span></a>.
+These methods are intended for benchmark-quality calculations, so every higher-order
+computation starts from the same PNO, domain, and pair thresholds, listed in
+<a class="reference internal" href="#table-dlpno-post-ccsdt-defaults"><span class="std std-ref">the table below</span></a>. They correspond to the
+<code class="docutils literal notranslate"><span class="pre">VERY_TIGHT</span></code> coupled-cluster preset with <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_PAIRS-DLPNO"><span class="xref std std-term">T_CUT_PAIRS</span></a> tightened to <code class="docutils literal notranslate"><span class="pre">1.0e-8</span></code>.
+If <a class="reference internal" href="autodoc_glossary_options_c.html#term-PNO_CONVERGENCE-DLPNO"><span class="xref std std-term">PNO_CONVERGENCE</span></a> is set, it has no effect on these calculations and a warning is
+printed in the output. To tighten or loosen a threshold, set the corresponding
+option directly (for example, <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">t_cut_pno</span> <span class="pre">1.0e-9</span></code>).</p>
+<span id="table-dlpno-post-ccsdt-defaults"></span><table class="docutils align-default" id="id28">
+<caption><span class="caption-text">Default PNO thresholds for DLPNO-CCSDT and higher methods</span><a class="headerlink" href="#id28" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>T_CUT_PNO</p></th>
+<th class="head"><p>T_CUT_TRACE</p></th>
+<th class="head"><p>T_CUT_ENERGY</p></th>
+<th class="head"><p>T_CUT_DO</p></th>
+<th class="head"><p>T_CUT_MKN</p></th>
+<th class="head"><p>T_CUT_PAIRS</p></th>
+<th class="head"><p>T_CUT_PNO_MP2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1.0e-8</p></td>
+<td><p>0.999</p></td>
+<td><p>0.997</p></td>
+<td><p>5e-3</p></td>
+<td><p>1e-4</p></td>
+<td><p>1.0e-8</p></td>
+<td><p>1.0e-10</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For DLPNO-CCSDT and higher methods, <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> sets
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_PAIRS_MP2-DLPNO"><span class="xref std std-term">T_CUT_PAIRS_MP2</span></a> equal to <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_PAIRS-DLPNO"><span class="xref std std-term">T_CUT_PAIRS</span></a>. Every pair surviving
+the semicanonical MP2 prescreen is treated as strong, even if its iterated
+PNO-LMP2 energy subsequently falls below that threshold.
+Triplets and quadruplets in these post-CCSD(T) methods are therefore
+constructed only from retained strong pairs, and quadruplet construction has no
+separate maximum-weak-pairs option.</p>
+</div>
+<section id="strong-and-weak-pairs-versus-occupied-tuples">
+<h3>Strong and Weak Pairs Versus Occupied Tuples<a class="headerlink" href="#strong-and-weak-pairs-versus-occupied-tuples" title="Link to this heading">¶</a></h3>
+<p>The words <em>strong</em> and <em>weak</em> describe two different screening concepts in the
+DLPNO implementation:</p>
+<ul class="simple">
+<li><p><strong>Strong and weak pairs</strong> refer to individual occupied-orbital pairs
+<span class="math notranslate nohighlight">\(ij\)</span>, classified from their estimated pair-correlation energies. This
+distinction controls whether a pair is treated at the coupled-cluster level,
+retained only through a lower-level correction, or eliminated. As noted above,
+the separate weak-pair interval is collapsed for DLPNO-CCSDT and higher methods,
+so every pair retained by those methods is a strong pair.</p></li>
+<li><p><strong>Strong and weak triplets or quadruplets</strong> refer instead to energy-ranked
+occupied-orbital tuples <span class="math notranslate nohighlight">\(ijk\)</span> or <span class="math notranslate nohighlight">\(ijkl\)</span>. After the semicanonical
+<span class="math notranslate nohighlight">\((T0)\)</span> or <span class="math notranslate nohighlight">\((Q0)\)</span> contributions are evaluated, tuples are sorted by
+the magnitudes of those contributions. Triplets are classified by the leading
+contribution to their signed total, while quadruplets are classified by the
+leading 90% of the summed absolute contribution so cancellation cannot make
+the running criterion non-monotonic. The remainder are labeled weak. These
+labels can select independently configurable TNO or QNO truncation thresholds;
+they do <strong>not</strong> imply that a tuple contains any weak occupied-orbital pairs.</p></li>
+</ul>
+<p>For an iterative DLPNO-CCSD(T) calculation that is the final requested method,
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_TNO_STRONG-DLPNO"><span class="xref std std-term">T_CUT_TNO_STRONG</span></a> (default <code class="docutils literal notranslate"><span class="pre">1.0e-8</span></code>) and
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_TNO_WEAK-DLPNO"><span class="xref std std-term">T_CUT_TNO_WEAK</span></a> (default <code class="docutils literal notranslate"><span class="pre">1.0e-7</span></code>) are the absolute TNO occupation
+cutoffs for the two energy-ranked triplet classes. If DLPNO-CCSDT or a still
+higher method is requested, both values are superseded by
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_TNO_FULL-DLPNO"><span class="xref std std-term">T_CUT_TNO_FULL</span></a> (default <code class="docutils literal notranslate"><span class="pre">1.0e-7</span></code>) while constructing the iterative
+<span class="math notranslate nohighlight">\((T)\)</span> amplitudes that precede the full-<span class="math notranslate nohighlight">\(T_3\)</span> calculation.
+For backward compatibility, <code class="docutils literal notranslate"><span class="pre">T_CUT_TNO_STRONG_SCALE</span></code> and
+<code class="docutils literal notranslate"><span class="pre">T_CUT_TNO_WEAK_SCALE</span></code> remain available: unless the corresponding absolute
+cutoff is explicitly set, the effective cutoff is that scale multiplied by
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_TNO-DLPNO"><span class="xref std std-term">T_CUT_TNO</span></a>. An explicitly set absolute cutoff takes precedence.</p>
+<p>Analogously, when iterative DLPNO-CCSDT(Q) is the final requested method,
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_QNO_STRONG-DLPNO"><span class="xref std std-term">T_CUT_QNO_STRONG</span></a> (default <code class="docutils literal notranslate"><span class="pre">3.33e-6</span></code>) and
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_QNO_WEAK-DLPNO"><span class="xref std std-term">T_CUT_QNO_WEAK</span></a> (default <code class="docutils literal notranslate"><span class="pre">3.33e-6</span></code>) are the absolute QNO occupation
+cutoffs for the energy-ranked quadruplet classes. The defaults are equal because
+numerical tests found no meaningful accuracy benefit from tightening the strong
+class alone; the separate options remain available for explicit tuning. If
+DLPNO-CCSDTQ is requested, both are superseded by <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_QNO_FULL-DLPNO"><span class="xref std std-term">T_CUT_QNO_FULL</span></a>
+(default <code class="docutils literal notranslate"><span class="pre">3.33e-6</span></code>) while constructing the iterative <span class="math notranslate nohighlight">\((Q)\)</span> amplitudes
+that precede the full-<span class="math notranslate nohighlight">\(T_4\)</span> calculation. The semicanonical
+<code class="docutils literal notranslate"><span class="pre">dlpno-ccsd(t0)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dlpno-ccsdt(q0)</span></code> variants do not perform the corresponding iterative step.
+These semicanonical-only controls apply only when the associated perturbative
+method is the final requested method: DLPNO-CCSDT and higher always form the
+iterative <span class="math notranslate nohighlight">\((T)\)</span> amplitudes, and DLPNO-CCSDTQ always forms the iterative
+<span class="math notranslate nohighlight">\((Q)\)</span> amplitudes, before proceeding to full amplitudes of the next rank.</p>
+<p>The local Coulomb metric used in the triples transformation is factored with
+an inverse square root and a relative eigenvalue cutoff of <code class="docutils literal notranslate"><span class="pre">1.0e-14</span></code>.
+Discarding nearly linearly dependent directions can change existing
+DLPNO-CCSD(T0) and DLPNO-CCSD(T) results compared with a direct solve.</p>
+<p>For full triples and quadruples, <a class="reference internal" href="autodoc_glossary_options_c.html#term-R_CONVERGENCE-DLPNO"><span class="xref std std-term">R_CONVERGENCE</span></a> applies to the largest
+block RMS at each excitation rank. A single unconverged block can therefore
+require additional iterations even when the average residual is small.</p>
+<p>During iterative <span class="math notranslate nohighlight">\((T)\)</span> and <span class="math notranslate nohighlight">\((Q)\)</span>, <code class="docutils literal notranslate"><span class="pre">T_CUT_ITER</span></code> and <code class="docutils literal notranslate"><span class="pre">T_CUT_ITER_Q</span></code>
+allow updates to be skipped when the relative change in a tuple’s energy is small.
+If a screened iteration meets both convergence criteria, <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> resumes updates
+for all surviving tuples until the energy and residual criteria are satisfied.
+Setting the corresponding threshold to zero disables this screening.</p>
+</section>
+<section id="energy-variables-and-intermediate-stages">
+<h3>Energy variables and intermediate stages<a class="headerlink" href="#energy-variables-and-intermediate-stages" title="Link to this heading">¶</a></h3>
+<p>For DLPNO-CCSDT and higher, the requested method and the reference retain
+their usual energy variables. For example, a DLPNO-CCSDTQ calculation returns
+<code class="docutils literal notranslate"><span class="pre">CCSDTQ</span> <span class="pre">TOTAL</span> <span class="pre">ENERGY</span></code> and <code class="docutils literal notranslate"><span class="pre">CURRENT</span> <span class="pre">ENERGY</span></code>. Its intermediate energies
+are available as <code class="docutils literal notranslate"><span class="pre">DLPNO</span> <span class="pre">CCSDT</span> <span class="pre">STAGE</span> <span class="pre">TOTAL</span> <span class="pre">ENERGY</span></code> and
+<code class="docutils literal notranslate"><span class="pre">DLPNO</span> <span class="pre">CCSDT(Q)</span> <span class="pre">STAGE</span> <span class="pre">TOTAL</span> <span class="pre">ENERGY</span></code>. The same naming applies to the MP2,
+CCSD, CCSD(T) and CCSDT(Q0) stages and their correlation energies.
+<code class="docutils literal notranslate"><span class="pre">CC</span> <span class="pre">T1</span> <span class="pre">DIAGNOSTIC</span></code> uses the final singles amplitudes. The earlier CCSD
+value is available as <code class="docutils literal notranslate"><span class="pre">DLPNO</span> <span class="pre">CCSD</span> <span class="pre">STAGE</span> <span class="pre">T1</span> <span class="pre">DIAGNOSTIC</span></code>.</p>
+<p>The stage energies use the thresholds of the parent calculation. For a
+standalone lower-level energy, request that method separately. CBS assembly
+only reuses the HF energy from a post-(T) calculation for other methods.
+Standalone semicanonical calculations use <code class="docutils literal notranslate"><span class="pre">CCSD(T0)</span> <span class="pre">TOTAL</span> <span class="pre">ENERGY</span></code> and
+<code class="docutils literal notranslate"><span class="pre">(T0)</span> <span class="pre">CORRECTION</span> <span class="pre">ENERGY</span></code> or their Q0 counterparts.
+<code class="docutils literal notranslate"><span class="pre">DLPNO</span> <span class="pre">SEMICANONICAL</span> <span class="pre">(Q0)</span> <span class="pre">ENERGY</span></code> includes the contribution reported as
+<code class="docutils literal notranslate"><span class="pre">DLPNO</span> <span class="pre">SCREENED</span> <span class="pre">QUADRUPLETS</span> <span class="pre">ENERGY</span></code>.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 1.12: </span>For <code class="docutils literal notranslate"><span class="pre">energy('dlpno-ccsd(t0)')</span></code>, update scripts to read the semicanonical
+QCVariables below. The former aliases are now reserved for iterative (T).</p>
+<ul class="simple">
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">CCSD(T)</span> <span class="pre">TOTAL</span> <span class="pre">ENERGY</span></code> with <code class="docutils literal notranslate"><span class="pre">CCSD(T0)</span> <span class="pre">TOTAL</span> <span class="pre">ENERGY</span></code>.</p></li>
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">CCSD(T)</span> <span class="pre">CORRELATION</span> <span class="pre">ENERGY</span></code> with <code class="docutils literal notranslate"><span class="pre">CCSD(T0)</span> <span class="pre">CORRELATION</span> <span class="pre">ENERGY</span></code>.</p></li>
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">(T)</span> <span class="pre">CORRECTION</span> <span class="pre">ENERGY</span></code> with <code class="docutils literal notranslate"><span class="pre">(T0)</span> <span class="pre">CORRECTION</span> <span class="pre">ENERGY</span></code>.</p></li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>User-specified <code class="docutils literal notranslate"><span class="pre">T_CUT_TNO_STRONG</span></code> or <code class="docutils literal notranslate"><span class="pre">T_CUT_TNO_WEAK</span></code> values are ignored
+when DLPNO-CCSDT or higher is requested; <code class="docutils literal notranslate"><span class="pre">T_CUT_TNO_FULL</span></code> controls both
+triplet classes instead. Likewise, user-specified <code class="docutils literal notranslate"><span class="pre">T_CUT_QNO_STRONG</span></code> or
+<code class="docutils literal notranslate"><span class="pre">T_CUT_QNO_WEAK</span></code> values are ignored for DLPNO-CCSDTQ, where
+<code class="docutils literal notranslate"><span class="pre">T_CUT_QNO_FULL</span></code> controls both quadruplet classes. <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> prints a runtime
+warning when explicitly set values are superseded in this way.</p>
+</div>
+</section>
+<section id="dlpno-ccsdt">
+<h3>DLPNO-CCSDT<a class="headerlink" href="#dlpno-ccsdt" title="Link to this heading">¶</a></h3>
+<p>Singles and doubles amplitudes (<span class="math notranslate nohighlight">\(t_i^a\)</span> and <span class="math notranslate nohighlight">\(t_{ij}^{ab}\)</span>) in pair natural
+orbital (PNO) spaces, together with triples amplitudes (<span class="math notranslate nohighlight">\(t_{ijk}^{abc}\)</span>) in triples
+natural orbital (TNO) spaces from a preceding DLPNO-CCSD(T) computation, provide the
+initial guess for solving the CCSDT residual equations <a class="reference internal" href="bibliography.html#jiang-2025-2386" id="id11"><span>[Jiang:2025:2386]</span></a>. For tractability,
+the triples amplitudes are commonly recomputed with the looser TNO occupation cutoff
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_TNO_FULL-DLPNO"><span class="xref std std-term">T_CUT_TNO_FULL</span></a> (default <code class="docutils literal notranslate"><span class="pre">1.0e-7</span></code>) than is used for the perturbative triples
+correction. DLPNO-CCSDT is asymptotically linear-scaling, and near-linear behavior can
+emerge at relatively small system sizes for sparse systems such as water clusters.</p>
+<p>An example input file for a DLPNO-CCSDT computation is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">memory</span> <span class="mi">2</span> <span class="n">GB</span>
+
+<span class="n">molecule</span> <span class="n">h2o</span> <span class="p">{</span>
+<span class="mi">0</span> <span class="mi">1</span>
+<span class="n">O</span>
+<span class="n">H</span> <span class="mi">1</span> <span class="mf">0.96</span>
+<span class="n">H</span> <span class="mi">1</span> <span class="mf">0.96</span> <span class="mi">2</span> <span class="mf">104.5</span>
+<span class="p">}</span>
+
+<span class="nb">set</span> <span class="n">basis</span> <span class="n">cc</span><span class="o">-</span><span class="n">pvdz</span>
+<span class="nb">set</span> <span class="n">scf_type</span> <span class="n">df</span>
+<span class="nb">set</span> <span class="n">freeze_core</span> <span class="n">true</span>
+<span class="nb">set</span> <span class="n">t_cut_tno_full</span> <span class="mf">1.0e-7</span>
+
+<span class="n">energy</span><span class="p">(</span><span class="s1">'dlpno-ccsdt'</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="dlpno-ccsdt-q">
+<h3>DLPNO-CCSDT(Q)<a class="headerlink" href="#dlpno-ccsdt-q" title="Link to this heading">¶</a></h3>
+<p>The pair-natural-orbital framework can also be applied to interacting occupied-orbital
+quadruplets (<span class="math notranslate nohighlight">\(ijkl\)</span>). Quadruples natural orbitals (QNOs) are obtained by
+diagonalizing an averaged pair-density matrix and are retained according to their
+occupation numbers using <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_QNO-DLPNO"><span class="xref std std-term">T_CUT_QNO</span></a> (default <code class="docutils literal notranslate"><span class="pre">3.33e-7</span></code>).</p>
+<div class="math notranslate nohighlight" id="equation-quadruples-density-matrix">
+<span class="eqno">(1)<a class="headerlink" href="#equation-quadruples-density-matrix" title="Link to this equation">¶</a></span>\[D_{ijkl} &amp;= \frac{1}{6} [D_{ij} + D_{jk} + D_{ik} + D_{il} + D_{jl} + D_{kl}].\]</div>
+<p>More information on the pair-density matrices can be found in the
+<a class="reference internal" href="dlpnomp2.html#sec-dlpnomp2"><span class="std std-ref">DLPNO-MP2</span></a> documentation. The perturbative quadruples amplitudes
+<a class="reference internal" href="bibliography.html#bomble-2005-054101" id="id12"><span>[Bomble:2005:054101]</span></a> are evaluated in QNO spaces using singles, doubles, and triples
+amplitudes from a preceding DLPNO-CCSDT computation <a class="reference internal" href="bibliography.html#jiang-2025-144102" id="id13"><span>[Jiang:2025:144102]</span></a>. The DLPNO
+formulation reduces the asymptotic system-size scaling of the canonical
+<span class="math notranslate nohighlight">\(\mathcal{O}(N^9)\)</span> CCSDT(Q) correction to linear scaling.</p>
+<p>An example input file for an iterative DLPNO-CCSDT(Q) computation is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">memory</span> <span class="mi">2</span> <span class="n">GB</span>
+
+<span class="n">molecule</span> <span class="n">h2o</span> <span class="p">{</span>
+<span class="mi">0</span> <span class="mi">1</span>
+<span class="n">O</span>
+<span class="n">H</span> <span class="mi">1</span> <span class="mf">0.96</span>
+<span class="n">H</span> <span class="mi">1</span> <span class="mf">0.96</span> <span class="mi">2</span> <span class="mf">104.5</span>
+<span class="p">}</span>
+
+<span class="nb">set</span> <span class="n">basis</span> <span class="n">cc</span><span class="o">-</span><span class="n">pvdz</span>
+<span class="nb">set</span> <span class="n">scf_type</span> <span class="n">df</span>
+<span class="nb">set</span> <span class="n">freeze_core</span> <span class="n">true</span>
+<span class="nb">set</span> <span class="n">t_cut_tno_full</span> <span class="mf">1.0e-7</span>
+<span class="nb">set</span> <span class="n">t_cut_qno</span> <span class="mf">3.33e-7</span>
+
+<span class="n">energy</span><span class="p">(</span><span class="s1">'dlpno-ccsdt(q)'</span><span class="p">)</span>  <span class="c1"># Use dlpno-ccsdt(q0) for the semicanonical (Q0) correction</span>
+</pre></div>
+</div>
+<section id="representative-semibullvalene-calculation">
+<h4>Representative Semibullvalene Calculation<a class="headerlink" href="#representative-semibullvalene-calculation" title="Link to this heading">¶</a></h4>
+<p>The Cope rearrangement of semibullvalene provides a representative small-molecule
+application of post-CCSD(T) local correlation. Fishman <em>et al.</em> used this reaction to
+benchmark canonical and LNO-based higher-order coupled-cluster methods
+<a class="reference internal" href="bibliography.html#fishman-2026-3233" id="id14"><span>[Fishman:2026:3233]</span></a>. A corresponding frozen-core <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> calculation used the same
+equilibrium and transition-state geometries, modified <code class="docutils literal notranslate"><span class="pre">cc-pVDZ(p,p)</span></code> primary basis,
+default post-CCSD(T) thresholds, 16 OpenMP threads, and an AMD EPYC 9534 processor.</p>
+<p>The table below compares post-CCSD(T) contributions to the barrier height. All values are
+in <span class="math notranslate nohighlight">\(\mathrm{kcal\,mol^{-1}}\)</span>; the error column is the absolute error in the combined
+<span class="math notranslate nohighlight">\(\mathrm{CCSDT(Q)}-\mathrm{CCSD(T)}\)</span> contribution relative to the canonical value.
+Comparing increments, rather than total energies from different local-correlation models,
+isolates the higher-order triples and quadruples effects of interest.</p>
+<table class="docutils align-default" id="id29">
+<caption><span class="caption-text">Semibullvalene post-CCSD(T) barrier-height contributions.</span><a class="headerlink" href="#id29" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 27.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+<col style="width: 22.0%" />
+<col style="width: 15.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\mathrm{CCSDT}-\mathrm{CCSD(T)}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\mathrm{CCSDT(Q)}-\mathrm{CCSDT}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\mathrm{CCSDT(Q)}-\mathrm{CCSD(T)}\)</span></p></th>
+<th class="head"><p>Absolute error</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Canonical <a class="reference internal" href="bibliography.html#fishman-2026-3233" id="id15"><span>[Fishman:2026:3233]</span></a></p></td>
+<td><p>0.139</p></td>
+<td><p>-0.268</p></td>
+<td><p>-0.129</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>LNO Loose <a class="reference internal" href="bibliography.html#fishman-2026-3233" id="id16"><span>[Fishman:2026:3233]</span></a></p></td>
+<td><p>0.104</p></td>
+<td><p>-0.220</p></td>
+<td><p>-0.116</p></td>
+<td><p>0.013</p></td>
+</tr>
+<tr class="row-even"><td><p>LNO Normal <a class="reference internal" href="bibliography.html#fishman-2026-3233" id="id17"><span>[Fishman:2026:3233]</span></a></p></td>
+<td><p>0.152</p></td>
+<td><p>-0.255</p></td>
+<td><p>-0.103</p></td>
+<td><p>0.026</p></td>
+</tr>
+<tr class="row-odd"><td><p><span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> DLPNO</p></td>
+<td><p>0.110</p></td>
+<td><p>-0.264</p></td>
+<td><p>-0.154</p></td>
+<td><p>0.025</p></td>
+</tr>
+</tbody>
+</table>
+<p>For this example, the DLPNO quadruples contribution differs from the canonical value by
+only <span class="math notranslate nohighlight">\(0.004\ \mathrm{kcal\,mol^{-1}}\)</span>. Its combined post-CCSD(T) error is
+<span class="math notranslate nohighlight">\(0.025\ \mathrm{kcal\,mol^{-1}}\)</span>, comparable to the
+<span class="math notranslate nohighlight">\(0.026\ \mathrm{kcal\,mol^{-1}}\)</span> LNO Normal error and somewhat larger than the
+<span class="math notranslate nohighlight">\(0.013\ \mathrm{kcal\,mol^{-1}}\)</span> LNO Loose error. The resulting Psi4
+DLPNO-CCSDT(Q) barrier is <span class="math notranslate nohighlight">\(6.545\ \mathrm{kcal\,mol^{-1}}\)</span>.</p>
+<p>The calculation contains 16 atoms and 56 electrons. The 112-function primary basis gives
+28 doubly occupied and 84 canonical virtual orbitals; freezing eight carbon core orbitals
+leaves 20 active occupied orbitals. The correlation and SCF density-fitting bases contain
+560 and 744 auxiliary functions, respectively. Local natural-orbital compression and the
+reported resource estimates are summarized below. Parentheses give minimum–maximum
+numbers of retained natural orbitals.</p>
+<table class="docutils align-default" id="id30">
+<caption><span class="caption-text">Local-space sizes and resources for the semibullvalene calculations.</span><a class="headerlink" href="#id30" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 44.0%" />
+<col style="width: 28.0%" />
+<col style="width: 28.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Equilibrium structure</p></th>
+<th class="head"><p>Transition state</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Active occupied / canonical virtual orbitals</p></td>
+<td><p>20 / 84</p></td>
+<td><p>20 / 84</p></td>
+</tr>
+<tr class="row-odd"><td><p>Retained triplets</p></td>
+<td><p>1520 of 1520</p></td>
+<td><p>1520 of 1520</p></td>
+</tr>
+<tr class="row-even"><td><p>Strong triplets</p></td>
+<td><p>619 (40.7%)</p></td>
+<td><p>672 (44.2%)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Full-<span class="math notranslate nohighlight">\(T_3\)</span> TNOs per triplet, average (range)</p></td>
+<td><p>32 (18–44)</p></td>
+<td><p>35 (18–53)</p></td>
+</tr>
+<tr class="row-even"><td><p>Retained quadruplets after energy screening</p></td>
+<td><p>6670 of 8455 (78.9%)</p></td>
+<td><p>7048 of 8455 (83.4%)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Strong quadruplets among retained quadruplets</p></td>
+<td><p>2055 (30.8%)</p></td>
+<td><p>2603 (36.9%)</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((Q0)\)</span> QNOs per quadruplet, average (range)</p></td>
+<td><p>32 (21–41)</p></td>
+<td><p>35 (21–48)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Iterative-<span class="math notranslate nohighlight">\((Q)\)</span> QNOs per quadruplet, average (range)</p></td>
+<td><p>17 (12–24)</p></td>
+<td><p>19 (12–28)</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimated resident memory</p></td>
+<td><p>14.6 GB</p></td>
+<td><p>20.8 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimated peak memory</p></td>
+<td><p>16.9 GB</p></td>
+<td><p>24.6 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Wall time, 16 threads</p></td>
+<td><p>56 min 44 s</p></td>
+<td><p>80 min 48 s</p></td>
+</tr>
+</tbody>
+</table>
+<p>The values above are <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span>’s internal memory estimates rather than operating-system
+maximum-resident-set measurements. On both structures, nearly all wall time
+is concentrated in three stages. Construction of the quadruples source and semicanonical
+<span class="math notranslate nohighlight">\(T_4\)</span> amplitudes (the <code class="docutils literal notranslate"><span class="pre">gamma</span> <span class="pre">ijkl</span></code> timer) required 1573 s (46%) and 2337 s (48%)
+for the equilibrium and transition structures, respectively. The iterative CCSDT stage
+required 1260 s (37%) and 1498 s (31%), with construction of the <span class="math notranslate nohighlight">\(R_3\)</span> residual
+accounting for most of that time. Finally, the iterative <span class="math notranslate nohighlight">\((Q)\)</span> stage required 481 s
+(14%) and 918 s (19%); its repeated <span class="math notranslate nohighlight">\((Q)\)</span> energy contractions were the dominant
+substep. SCF, PNO construction, lower-rank CCSD iterations, and TNO/QNO transformations
+were comparatively inexpensive for this case.</p>
+</section>
+</section>
+<section id="dlpno-ccsdtq">
+<h3>DLPNO-CCSDTQ<a class="headerlink" href="#dlpno-ccsdtq" title="Link to this heading">¶</a></h3>
+<p>DLPNO-CCSDTQ iteratively solves the full quadruples-amplitude equations in local QNO
+spaces <a class="reference internal" href="bibliography.html#jiang-2026-2825" id="id18"><span>[Jiang:2026:2825]</span></a>. The full-quadruples QNO space is controlled by
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_QNO_FULL-DLPNO"><span class="xref std std-term">T_CUT_QNO_FULL</span></a> (default <code class="docutils literal notranslate"><span class="pre">3.33e-6</span></code>). Extended pair natural orbitals (XPNOs)
+are additionally constructed to project selected quadruples amplitudes into extended
+pair domains for the computationally dominant contractions. Their occupation cutoff is
+controlled by <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_XPNO-DLPNO"><span class="xref std std-term">T_CUT_XPNO</span></a>, which defaults to three times
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_QNO_FULL-DLPNO"><span class="xref std std-term">T_CUT_QNO_FULL</span></a> (approximately <code class="docutils literal notranslate"><span class="pre">1.0e-5</span></code>).</p>
+<p>An example input file for a DLPNO-CCSDTQ computation is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">memory</span> <span class="mi">2</span> <span class="n">GB</span>
+
+<span class="n">molecule</span> <span class="n">h2o</span> <span class="p">{</span>
+<span class="mi">0</span> <span class="mi">1</span>
+<span class="n">O</span>
+<span class="n">H</span> <span class="mi">1</span> <span class="mf">0.96</span>
+<span class="n">H</span> <span class="mi">1</span> <span class="mf">0.96</span> <span class="mi">2</span> <span class="mf">104.5</span>
+<span class="p">}</span>
+
+<span class="nb">set</span> <span class="n">basis</span> <span class="n">cc</span><span class="o">-</span><span class="n">pvdz</span>
+<span class="nb">set</span> <span class="n">scf_type</span> <span class="n">df</span>
+<span class="nb">set</span> <span class="n">freeze_core</span> <span class="n">true</span>
+<span class="nb">set</span> <span class="n">t_cut_tno_full</span> <span class="mf">1.0e-7</span>
+<span class="nb">set</span> <span class="n">t_cut_qno</span> <span class="mf">3.33e-7</span>
+<span class="nb">set</span> <span class="n">t_cut_qno_full</span> <span class="mf">3.33e-6</span>
+<span class="nb">set</span> <span class="n">t_cut_xpno</span> <span class="mf">1.0e-5</span>
+
+<span class="n">energy</span><span class="p">(</span><span class="s1">'dlpno-ccsdtq'</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="representative-benzene-dimer-dlpno-ccsdtq-calculation">
+<h4>Representative Benzene-Dimer DLPNO-CCSDTQ Calculation<a class="headerlink" href="#representative-benzene-dimer-dlpno-ccsdtq-calculation" title="Link to this heading">¶</a></h4>
+<p>A cofacial benzene sandwich dimer with a 3.9 Angstrom interplanar separation
+provides a representative noncovalent test of the complete local hierarchy through
+DLPNO-CCSDTQ. The calculations used the frozen-core <code class="docutils literal notranslate"><span class="pre">cc-pVDZ</span></code> basis,
+the post-CCSD(T) thresholds listed below, Pipek–Mezey localized orbitals, direct SCF, energy
+and residual convergence thresholds of <code class="docutils literal notranslate"><span class="pre">1.0e-7</span></code>, and 48 OpenMP threads on an
+AMD Genoa node. The dimer and counterpoise (CP) monomer calculations each used
+228 primary basis functions; 114 of the CP-monomer functions were ghosts on the
+partner fragment. The non-counterpoise (noCP) monomer used 114 primary basis
+functions.</p>
+<p>To reproduce the dimer and monomer results, set <code class="docutils literal notranslate"><span class="pre">T_CUT_XPNO_DIAG_SCALE</span> <span class="pre">=</span> <span class="pre">1.0</span></code>.
+The benchmark used the same XPNO occupation cutoff for diagonal and off-diagonal
+pairs. The current default of <code class="docutils literal notranslate"><span class="pre">0.33</span></code> scales the cutoff for diagonal pairs only.</p>
+<p>For the symmetric dimer, the interaction energies were evaluated as</p>
+<div class="math notranslate nohighlight">
+\[\Delta E_\mathrm{int}^\mathrm{CP}
+   = E_{AB}^{AB} - 2 E_A^{AB},
+\qquad
+\Delta E_\mathrm{int}^\mathrm{noCP}
+   = E_{AB}^{AB} - 2 E_A^A.\]</div>
+<p>Negative values are attractive. The absolute CP and noCP interaction energies
+differ because the latter retain basis-set superposition error, but the focal-point
+increments from the higher-order correlation models are much less sensitive to the
+counterpoise convention.</p>
+<table class="docutils align-default" id="id31">
+<caption><span class="caption-text">Benzene-dimer interaction energies and post-CCSD(T) focal-point increments.</span><a class="headerlink" href="#id31" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 46.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>CP</p></th>
+<th class="head"><p>noCP</p></th>
+<th class="head"><p>Absolute difference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\Delta E_\mathrm{int}[\mathrm{CCSD(T)}]\)</span></p></td>
+<td><p>0.207</p></td>
+<td><p>-1.081</p></td>
+<td><p>1.288</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\Delta E_\mathrm{int}[\mathrm{CCSDT}]\)</span></p></td>
+<td><p>0.256</p></td>
+<td><p>-1.009</p></td>
+<td><p>1.265</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\Delta E_\mathrm{int}[\mathrm{CCSDT(Q)}]\)</span></p></td>
+<td><p>0.217</p></td>
+<td><p>-1.055</p></td>
+<td><p>1.271</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\Delta E_\mathrm{int}[\mathrm{CCSDTQ}]\)</span></p></td>
+<td><p>-0.183</p></td>
+<td><p>-1.457</p></td>
+<td><p>1.273</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathrm{CCSDT}-\mathrm{CCSD(T)}\)</span></p></td>
+<td><p>0.049</p></td>
+<td><p>0.071</p></td>
+<td><p>0.022</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mathrm{CCSDT(Q)}-\mathrm{CCSDT}\)</span></p></td>
+<td><p>-0.039</p></td>
+<td><p>-0.045</p></td>
+<td><p>0.006</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathrm{CCSDTQ}-\mathrm{CCSDT(Q)}\)</span></p></td>
+<td><p>-0.400</p></td>
+<td><p>-0.402</p></td>
+<td><p>0.002</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mathrm{CCSDTQ}-\mathrm{CCSD(T)}\)</span></p></td>
+<td><p>-0.391</p></td>
+<td><p>-0.376</p></td>
+<td><p>0.015</p></td>
+</tr>
+</tbody>
+</table>
+<p>All values in the preceding table are in <span class="math notranslate nohighlight">\(\mathrm{kcal\,mol^{-1}}\)</span>.
+In particular, the full-quadruples increment relative to perturbative quadruples
+changes by only <span class="math notranslate nohighlight">\(0.002\ \mathrm{kcal\,mol^{-1}}\)</span> between CP and noCP,
+while the complete post-CCSD(T) contribution changes by
+<span class="math notranslate nohighlight">\(0.015\ \mathrm{kcal\,mol^{-1}}\)</span>.</p>
+<p>The resource profile is summarized below. The memory values are <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span>’s internal
+peak estimates for each stage, rather than operating-system maximum-resident-set
+measurements. All three calculations wrote the largest TNO- and QNO-basis density-fitting
+integrals to disk.</p>
+<table class="docutils align-default" id="id32">
+<caption><span class="caption-text">Local-space sizes and resources for the benzene-dimer calculations.</span><a class="headerlink" href="#id32" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 43.0%" />
+<col style="width: 19.0%" />
+<col style="width: 19.0%" />
+<col style="width: 19.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Dimer</p></th>
+<th class="head"><p>CP monomer</p></th>
+<th class="head"><p>noCP monomer</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Primary basis functions</p></td>
+<td><p>228</p></td>
+<td><p>228 (114 ghost)</p></td>
+<td><p>114</p></td>
+</tr>
+<tr class="row-odd"><td><p>Active occupied / canonical virtual orbitals</p></td>
+<td><p>30 / 186</p></td>
+<td><p>15 / 207</p></td>
+<td><p>15 / 93</p></td>
+</tr>
+<tr class="row-even"><td><p>Retained triplets</p></td>
+<td><p>4132 of 4930</p></td>
+<td><p>665 of 665</p></td>
+<td><p>665 of 665</p></td>
+</tr>
+<tr class="row-odd"><td><p>Strong triplets</p></td>
+<td><p>568 (13.7%)</p></td>
+<td><p>270 (40.6%)</p></td>
+<td><p>270 (40.6%)</p></td>
+</tr>
+<tr class="row-even"><td><p>Retained quadruplets</p></td>
+<td><p>8652 of 40020</p></td>
+<td><p>2552 of 2835</p></td>
+<td><p>2550 of 2835</p></td>
+</tr>
+<tr class="row-odd"><td><p>Strong quadruplets</p></td>
+<td><p>1625 (18.8%)</p></td>
+<td><p>752 (29.5%)</p></td>
+<td><p>752 (29.5%)</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimated DLPNO-CCSDT peak memory</p></td>
+<td><p>89.1 GB</p></td>
+<td><p>48.0 GB</p></td>
+<td><p>42.4 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimated DLPNO-CCSDT(Q) peak memory</p></td>
+<td><p>113.5 GB</p></td>
+<td><p>41.4 GB</p></td>
+<td><p>40.7 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimated DLPNO-CCSDTQ peak memory</p></td>
+<td><p>446.7 GB</p></td>
+<td><p>324.5 GB</p></td>
+<td><p>286.7 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>DLPNO-CCSDT wall time</p></td>
+<td><p>51 min 54 s</p></td>
+<td><p>6 min 39 s</p></td>
+<td><p>6 min 18 s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma</span> <span class="pre">ijkl</span></code> wall time</p></td>
+<td><p>38 min 14 s</p></td>
+<td><p>10 min 27 s</p></td>
+<td><p>10 min 20 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>Iterative-(Q) wall time</p></td>
+<td><p>16 min 21 s</p></td>
+<td><p>5 min 25 s</p></td>
+<td><p>5 min 27 s</p></td>
+</tr>
+<tr class="row-even"><td><p>DLPNO-CCSDTQ wall time</p></td>
+<td><p>4 d 2 h 25 min</p></td>
+<td><p>10 h 19 min</p></td>
+<td><p>9 h 19 min</p></td>
+</tr>
+<tr class="row-odd"><td><p>Total wall time</p></td>
+<td><p>4 d 4 h 13 min</p></td>
+<td><p>10 h 43 min</p></td>
+<td><p>9 h 42 min</p></td>
+</tr>
+<tr class="row-even"><td><p>Full-quadruples iterations</p></td>
+<td><p>69</p></td>
+<td><p>24</p></td>
+<td><p>24</p></td>
+</tr>
+</tbody>
+</table>
+<p>The dimer timing is conservative for this input: it explicitly set
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-EXTRAPOLATE_T4-DLPNO"><span class="xref std std-term">EXTRAPOLATE_T4</span></a> to <code class="docutils literal notranslate"><span class="pre">FALSE</span></code>, excluding the <span class="math notranslate nohighlight">\(T_4\)</span> amplitudes
+from DIIS, whereas both monomer calculations used the default <code class="docutils literal notranslate"><span class="pre">TRUE</span></code> setting.
+Consequently, the dimer required 69 full-quadruples iterations and spent about
+98 hours in the DLPNO-CCSDTQ stage alone. Including <span class="math notranslate nohighlight">\(T_4\)</span> in DIIS
+normally improves convergence at the cost of larger DIIS vectors. The monomer
+comparison also shows the cost of the ghost basis: the CP monomer required about
+10% more wall time and a 13% larger estimated DLPNO-CCSDTQ peak than the noCP
+monomer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These calculations used <code class="docutils literal notranslate"><span class="pre">T_CUT_TNO_STRONG</span> <span class="pre">=</span> <span class="pre">T_CUT_TNO_WEAK</span> <span class="pre">=</span> <span class="pre">1.0e-7</span></code>,
+<code class="docutils literal notranslate"><span class="pre">T_CUT_QNO_STRONG</span> <span class="pre">=</span> <span class="pre">T_CUT_QNO_WEAK</span> <span class="pre">=</span> <span class="pre">T_CUT_QNO_FULL</span> <span class="pre">=</span> <span class="pre">3.33e-6</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">T_CUT_XPNO</span> <span class="pre">=</span> <span class="pre">9.99e-6</span></code>. To reproduce these occupation cutoffs in the current
+DLPNO-CCSDTQ implementation, set <code class="docutils literal notranslate"><span class="pre">T_CUT_TNO_FULL</span> <span class="pre">=</span> <span class="pre">1.0e-7</span></code>,
+<code class="docutils literal notranslate"><span class="pre">T_CUT_QNO_FULL</span> <span class="pre">=</span> <span class="pre">3.33e-6</span></code>, <code class="docutils literal notranslate"><span class="pre">T_CUT_XPNO</span> <span class="pre">=</span> <span class="pre">9.99e-6</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">T_CUT_XPNO_DIAG_SCALE</span> <span class="pre">=</span> <span class="pre">1.0</span></code>.
+The tables retain the original benchmark units. Current memory estimates
+are reported in GiB (one GiB is <span class="math notranslate nohighlight">\(2^{30}\)</span> bytes).</p>
+</div>
+</section>
+</section>
+</section>
 <section id="pno-convergence-settings">
 <h2>PNO Convergence Settings<a class="headerlink" href="#pno-convergence-settings" title="Link to this heading">¶</a></h2>
-<p>Here we present a table of the PNO convergence settings, paramaters, and recommended use cases. Most of these parameters and
+<p>Here we present a table of the PNO convergence settings, parameters, and recommended use cases. Most of these parameters and
 settings are similar to what is found in ORCA, with two added parameters (<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_TRACE-DLPNO"><span class="xref std std-term">T_CUT_TRACE</span></a> and <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_ENERGY-DLPNO"><span class="xref std std-term">T_CUT_ENERGY</span></a>) to
 increase the robustness of the PNO space. These added parameters truncate by percent recovery of the total occupation number,
 as well as the percentage energy recovery of the PNOs compared to the non-truncated basis.</p>
-<span id="table-pno-convergence"></span><table class="docutils align-default" id="id16">
-<caption><span class="caption-text">PNO convergence levels given in <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span></span><a class="headerlink" href="#id16" title="Link to this table">¶</a></caption>
+<span id="table-pno-convergence"></span><table class="docutils align-default" id="id33">
+<caption><span class="caption-text">PNO convergence levels given in <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span></span><a class="headerlink" href="#id33" title="Link to this table">¶</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p><a class="reference internal" href="autodoc_glossary_options_c.html#term-PNO_CONVERGENCE-DLPNO"><span class="xref std std-term">PNO_CONVERGENCE</span></a></p></th>
 <th class="head"><p>T_CUT_PNO</p></th>
@@ -238,26 +824,84 @@ as well as the percentage energy recovery of the PNOs compared to the non-trunca
 </tr>
 </tbody>
 </table>
+<p>These presets apply to DLPNO-CCSD and DLPNO-CCSD(T). DLPNO-CCSDT and higher methods ignore
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-PNO_CONVERGENCE-DLPNO"><span class="xref std std-term">PNO_CONVERGENCE</span></a>. Their defaults are given in
+<a class="reference internal" href="#table-dlpno-post-ccsdt-defaults"><span class="std std-ref">the post-CCSD(T) defaults table</span></a>.</p>
 </section>
 <section id="practical-advice">
 <h2>Practical Advice<a class="headerlink" href="#practical-advice" title="Link to this heading">¶</a></h2>
-<ul class="simple">
+<ul>
 <li><p>DLPNO-CCSD/(T) is almost always faster than the corresponding canonical CCSD/(T) computation,
 and computations involving DLPNO-CCSD/(T) are encouraged to be performed on large molecules
 as a more accurate alternative to DFT.</p></li>
 <li><p>For most computations, <a class="reference internal" href="autodoc_glossary_options_c.html#term-PNO_CONVERGENCE-DLPNO"><span class="xref std std-term">PNO_CONVERGENCE</span></a> <code class="docutils literal notranslate"><span class="pre">TIGHT</span></code> is recommended, especially
 those involving non-covalent interactions. For larger systems where <code class="docutils literal notranslate"><span class="pre">TIGHT</span></code> is too expensive,
 <code class="docutils literal notranslate"><span class="pre">NORMAL</span></code> for <a class="reference internal" href="autodoc_glossary_options_c.html#term-PNO_CONVERGENCE-DLPNO"><span class="xref std std-term">PNO_CONVERGENCE</span></a> while setting <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_PAIRS-DLPNO"><span class="xref std std-term">T_CUT_PAIRS</span></a> to <code class="docutils literal notranslate"><span class="pre">1.0e-5</span></code> is recommended.
-This has been shown to yield errors on the order of kJ/mol for non-covalent interactions <a class="reference internal" href="bibliography.html#jiang-2024-082502" id="id8"><span>[Jiang:2024:082502]</span></a>.</p></li>
+This has been shown to yield errors on the order of kJ/mol for non-covalent interactions <a class="reference internal" href="bibliography.html#jiang-2024-082502" id="id19"><span>[Jiang:2024:082502]</span></a>.</p></li>
 <li><p>Based on user allocated memory, disk/core storage for various integrals and tensors
 for DLPNO-CCSD/(T) are automatically determined. There is no need to toggle with the disk/core
 options for the average user.</p></li>
+<li><p>DLPNO-CCSDT, DLPNO-CCSDT(Q), and DLPNO-CCSDTQ substantially extend the molecular sizes
+accessible to post-CCSD(T) benchmarks relative to their canonical counterparts. They remain
+considerably more demanding than DLPNO-CCSD(T), and the linear-scaling regime may not be reached
+at system sizes practical on a typical laboratory workstation.</p></li>
+<li><p>Setting <a class="reference internal" href="autodoc_glossary_options_c.html#term-DLPNO_TOGGLE_MEMORY-DLPNO"><span class="xref std std-term">DLPNO_TOGGLE_MEMORY</span></a> to <code class="docutils literal notranslate"><span class="pre">false</span></code> disables automatic changes to
+storage and DIIS settings. DLPNO-CCSDT and higher methods still check memory
+requirements. A stage stops if its estimated peak exceeds 90% of the
+allocated memory. These estimates are conservative and can exceed actual usage.</p></li>
+<li><p>DLPNO-CCSDT and higher methods require in-memory triples amplitudes. They ignore
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-WRITE_TRIPLES_AMPLITUDES-DLPNO"><span class="xref std std-term">WRITE_TRIPLES_AMPLITUDES</span></a> and check the CCSDT memory and DIIS requirements
+before iterative (T). Both streamed (Q0) passes check the thread-local workspace
+and retained data before constructing the quadruples source.</p></li>
+<li><p><a class="reference internal" href="autodoc_glossary_options_c.html#term-DLPNO_CCSDT_DISK_INTS-DLPNO"><span class="xref std std-term">DLPNO_CCSDT_DISK_INTS</span></a> and <a class="reference internal" href="autodoc_glossary_options_c.html#term-DLPNO_CCSDTQ_DISK_INTS-DLPNO"><span class="xref std std-term">DLPNO_CCSDTQ_DISK_INTS</span></a> select disk
+storage for the largest TNO and QNO density-fitting integrals, respectively.
+TNO integrals default to disk only for DLPNO-CCSDTQ, which retains them through
+the quadruples iterations. QNO integrals default to memory. Automatic memory
+management can select disk storage for TNO integrals and DIIS history during
+the CCSDT memory check. Later checks can move QNO integrals to disk but cannot
+change TNO storage. CCSDTQ stores its DIIS history on disk.</p></li>
+<li><p>For iterative <span class="math notranslate nohighlight">\((Q)\)</span>, <a class="reference internal" href="autodoc_glossary_options_c.html#term-WRITE_QUADRUPLES_INTERMEDIATES-DLPNO"><span class="xref std std-term">WRITE_QUADRUPLES_INTERMEDIATES</span></a> stores the
+<span class="math notranslate nohighlight">\(\Gamma_{ijkl}\)</span> source and reusable energy intermediates on disk. For
+standalone DLPNO-CCSDT(Q), this also stores both generations of <span class="math notranslate nohighlight">\(T_4\)</span>
+on disk. Automatic memory management can enable this option when the estimated
+peak exceeds 90% of the memory allocation.</p></li>
+<li><p>DLPNO-CCSDTQ requires both <span class="math notranslate nohighlight">\(T_4\)</span> generations in memory during iterative
+<span class="math notranslate nohighlight">\((Q)\)</span>. <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> checks this requirement before allocating the amplitudes.
+A preliminary check uses the extended PAO domains before iterative
+<span class="math notranslate nohighlight">\((Q)\)</span>. The default <a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_XPNO-DLPNO"><span class="xref std std-term">T_CUT_XPNO</span></a> is three times
+<a class="reference internal" href="autodoc_glossary_options_c.html#term-T_CUT_QNO_FULL-DLPNO"><span class="xref std std-term">T_CUT_QNO_FULL</span></a>. After XPNO truncation, the estimate includes the dense
+XPNO cache and its tensor data. If necessary, automatic memory management
+recomputes projected blocks on demand and can exclude <span class="math notranslate nohighlight">\(T_4\)</span> from DIIS.
+The calculation stops if the required in-core data and workspace exceed the budget.</p></li>
+<li><p>DLPNO-CCSDT, DLPNO-CCSDT(Q), and DLPNO-CCSDTQ require a <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> build with the optional
+Einsums tensor library enabled (<code class="docutils literal notranslate"><span class="pre">ENABLE_Einsums=ON</span></code>). DLPNO-MP2, DLPNO-CCSD,
+and DLPNO-CCSD(T) remain available when Einsums support is disabled.</p></li>
+<li><p>Higher-order calculations ignore <a class="reference internal" href="autodoc_glossary_options_c.html#term-PNO_CONVERGENCE-DLPNO"><span class="xref std std-term">PNO_CONVERGENCE</span></a> and always start from the
+thresholds in <a class="reference internal" href="#table-dlpno-post-ccsdt-defaults"><span class="std std-ref">the post-CCSD(T) defaults table</span></a>.
+Individual thresholds can be tightened by setting the corresponding options explicitly.
+Custom thresholds should be validated carefully for the intended application.</p></li>
+<li><p>DLPNO-CCSDT(Q) is particularly useful in composite or focal-point schemes, where the
+higher-order correction is formed as the difference between DLPNO-CCSDT(Q) and a canonical
+DF-CCSD(T) or rank-corrected DLPNO-CCSD(T) energy. Such combinations can provide favorable
+cancellation of local-correlation truncation errors <a class="reference internal" href="bibliography.html#jiang-2025-144102" id="id20"><span>[Jiang:2025:144102]</span></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Until <a class="reference external" href="https://github.com/psi4/psi4/issues/3754">issue #3754</a> is resolved,
+avoid using the CBS driver to combine a CCSD(T)/CBS energy with a DLPNO
+post-CCSD(T) correction. When canonical and DLPNO methods share an energy
+label in the same basis, the driver can silently use zero for a required
+energy. Compute the CBS reference and the two terms of the correction
+separately, then add the energy difference to the reference.</p>
+</div>
+</li>
 <li><p>In DLPNO methods, it is recommended to freeze core orbitals (by setting <a class="reference internal" href="autodoc_glossary_options_c.html#term-FREEZE_CORE-GLOBALS"><span class="xref std std-term">FREEZE_CORE</span></a>
 to <code class="docutils literal notranslate"><span class="pre">True</span></code>), since core excitations are known to be more sensitive to PNO truncations than
 valence truncations. If a non-frozen core computation is requested, all PNOs corresponding to core-core
 or core-virtual pairs have cutoffs scaled by <code class="docutils literal notranslate"><span class="pre">T_CUT_PNO_CORE_SCALE</span></code> (default <code class="docutils literal notranslate"><span class="pre">1.0e-2</span></code>).</p></li>
-<li><p>Note that DLPNO does not yet have molecular point group symmetry implemented and will run in C1 symmetry.</p></li>
-<li><p>At this time, DLPNO-CCSD/(T) is only available for closed-shell RHF computations.</p></li>
+<li><p>DLPNO runs in C1. When the driver computes the SCF reference, the SCF calculation may use the molecule’s
+detected point group. The driver then transforms the converged wavefunction to C1 if needed. A reference
+wavefunction supplied through <code class="docutils literal notranslate"><span class="pre">ref_wfn</span></code> must already be in C1.</p></li>
+<li><p>At this time, all DLPNO coupled-cluster methods are available only for closed-shell RHF energy computations.</p></li>
 </ul>
 </section>
 <section id="computation-size-limits">
@@ -273,8 +917,8 @@ taken with a grain of salt, as the computation may be theoretically possible wit
 the preceeding Hartree-Fock computation (in time or memory). New approaches to make Hartree-Fock more efficient in <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> are
 currently under investigation.</p></li>
 </ul>
-<span id="table-size-limits"></span><table class="docutils align-default" id="id17">
-<caption><span class="caption-text">Expected size limits (number of atoms) of DLPNO-CCSD(T) computation</span><a class="headerlink" href="#id17" title="Link to this table">¶</a></caption>
+<span id="table-size-limits"></span><table class="docutils align-default" id="id34">
+<caption><span class="caption-text">Expected size limits (number of atoms) of DLPNO-CCSD(T) computation</span><a class="headerlink" href="#id34" title="Link to this table">¶</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Hardware</p></th>
 <th class="head"><p>RAM</p></th>
@@ -319,8 +963,8 @@ currently under investigation.</p></li>
 <section id="key-differences-with-dlpno-ccsd-t-in-orca">
 <h2>Key Differences with DLPNO-CCSD(T) in ORCA<a class="headerlink" href="#key-differences-with-dlpno-ccsd-t-in-orca" title="Link to this heading">¶</a></h2>
 <p>While the DLPNO-CCSD(T) formulation in <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> is heavily inspired by the original method
-proposed by Neese and coworkers in ORCA <a class="reference internal" href="bibliography.html#riplinger-2013-034106" id="id9"><span>[Riplinger:2013:034106]</span></a> <a class="reference internal" href="bibliography.html#riplinger-2013-134101" id="id10"><span>[Riplinger:2013:134101]</span></a> <a class="reference internal" href="bibliography.html#riplinger-2016-024109" id="id11"><span>[Riplinger:2016:024109]</span></a>
-<a class="reference internal" href="bibliography.html#guo-2018-011101" id="id12"><span>[Guo:2018:011101]</span></a>, <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> employs different algorithms for certain parts of the procedure.
+proposed by Neese and coworkers in ORCA <a class="reference internal" href="bibliography.html#riplinger-2013-034106" id="id21"><span>[Riplinger:2013:034106]</span></a> <a class="reference internal" href="bibliography.html#riplinger-2013-134101" id="id22"><span>[Riplinger:2013:134101]</span></a> <a class="reference internal" href="bibliography.html#riplinger-2016-024109" id="id23"><span>[Riplinger:2016:024109]</span></a>
+<a class="reference internal" href="bibliography.html#guo-2018-011101" id="id24"><span>[Guo:2018:011101]</span></a>, <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> employs different algorithms for certain parts of the procedure.
 Both represent linear-scaling CCSD(T) algorithms solved in the the local pair natural orbital basis, with convergence
 to canonical CCSD(T) results as the local tolerances are tightened. However, the manner in which the PNO spaces are truncated as
 well as how the CCSD equations are solved are different. Notable differences in implementation between the two algorithms are
@@ -342,11 +986,11 @@ terms, such as the particle-particle ladder (<span class="math notranslate nohig
 additional source of the increased recovery of correlation energy in <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> compared to ORCA.</p></li>
 <li><p>The more robust PNO space combined with strong pair/weak pair couplings often give <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span> a slight edge in terms of relative energies
 compared to canonical CCSD(T) at a given <a class="reference internal" href="autodoc_glossary_options_c.html#term-PNO_CONVERGENCE-DLPNO"><span class="xref std std-term">PNO_CONVERGENCE</span></a>, with comparable runtimes. This is showcased by the comparing conformation
-energies on large water clusters (16-17 waters), as shown in <a class="reference internal" href="bibliography.html#jiang-2024-082502" id="id13"><span>[Jiang:2024:082502]</span></a>.</p></li>
+energies on large water clusters (16-17 waters), as shown in <a class="reference internal" href="bibliography.html#jiang-2024-082502" id="id25"><span>[Jiang:2024:082502]</span></a>.</p></li>
 <li><p>Another difference with ORCA is the use of Full LMP2 prescreening across all PNO convergence levels, as opposed to only TightPNO in ORCA.
 For a more direct comparison, one can set <code class="docutils literal notranslate"><span class="pre">UseFullLMP2Guess</span> <span class="pre">true</span></code> in the corresponding DLPNO-CCSD(T) input file in ORCA. For the triples
-computation, ORCA defaults to the semicanonical (T0) approach given in <a class="reference internal" href="bibliography.html#riplinger-2013-134101" id="id14"><span>[Riplinger:2013:134101]</span></a> when specifying <code class="docutils literal notranslate"><span class="pre">DLPNO-CCSD(T)</span></code> in the
-input file, while our code defaults to the iterative (T) computation given in <a class="reference internal" href="bibliography.html#guo-2018-011101" id="id15"><span>[Guo:2018:011101]</span></a> with an <code class="docutils literal notranslate"><span class="pre">energy('dlpno-ccsd(t)')</span></code> call.
+computation, ORCA defaults to the semicanonical (T0) approach given in <a class="reference internal" href="bibliography.html#riplinger-2013-134101" id="id26"><span>[Riplinger:2013:134101]</span></a> when specifying <code class="docutils literal notranslate"><span class="pre">DLPNO-CCSD(T)</span></code> in the
+input file, while our code defaults to the iterative (T) computation given in <a class="reference internal" href="bibliography.html#guo-2018-011101" id="id27"><span>[Guo:2018:011101]</span></a> with an <code class="docutils literal notranslate"><span class="pre">energy('dlpno-ccsd(t)')</span></code> call.
 To perform the iterative (T) computation in ORCA, one needs to specify <code class="docutils literal notranslate"><span class="pre">DLPNO-CCSD(T1)</span></code>. In our code, the semicanonical (T0)
 implementation of triples can be requested through <code class="docutils literal notranslate"><span class="pre">energy('dlpno-ccsd(t0)')</span></code>.</p></li>
 <li><p>In benchmarking studies, users are encouraged to use both ORCA and <span style="font-family: Optima, sans-serif; text-transform: none;">P<span style="font-size: 82%;">SI</span>4</span>’s implementation. The main advantage of the code in ORCA
@@ -378,8 +1022,22 @@ when extrapolated to the complete basis set (CBS) limit.</p></li>
 <script>document.getElementById('searchbox').style.display = "block"</script><div class="sphinx-toc sphinxlocaltoc">
     <h3><a href="index.html">table of contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">DLPNO-CCSD(T): Domain-Based Local Pair Natural Orbital CCSD(T)</a><ul>
+<li><a class="reference internal" href="#">DLPNO Coupled-Cluster Methods Through CCSDTQ</a><ul>
 <li><a class="reference internal" href="#introduction">Introduction</a></li>
+<li><a class="reference internal" href="#higher-order-dlpno-methods">Higher-Order DLPNO Methods</a><ul>
+<li><a class="reference internal" href="#strong-and-weak-pairs-versus-occupied-tuples">Strong and Weak Pairs Versus Occupied Tuples</a></li>
+<li><a class="reference internal" href="#energy-variables-and-intermediate-stages">Energy variables and intermediate stages</a></li>
+<li><a class="reference internal" href="#dlpno-ccsdt">DLPNO-CCSDT</a></li>
+<li><a class="reference internal" href="#dlpno-ccsdt-q">DLPNO-CCSDT(Q)</a><ul>
+<li><a class="reference internal" href="#representative-semibullvalene-calculation">Representative Semibullvalene Calculation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#dlpno-ccsdtq">DLPNO-CCSDTQ</a><ul>
+<li><a class="reference internal" href="#representative-benzene-dimer-dlpno-ccsdtq-calculation">Representative Benzene-Dimer DLPNO-CCSDTQ Calculation</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li><a class="reference internal" href="#pno-convergence-settings">PNO Convergence Settings</a></li>
 <li><a class="reference internal" href="#practical-advice">Practical Advice</a></li>
 <li><a class="reference internal" href="#computation-size-limits">Computation Size Limits</a></li>
@@ -435,21 +1093,21 @@ when extrapolated to the complete basis set (CBS) limit.</p></li>
     <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
     <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/dlpnocc.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
-    <li><a href="http://github.com/psi4/psi4/tree/0a348d4">1.12a1.dev102</a></li>
+    <li><a href="http://github.com/psi4/psi4/tree/ef49234">1.12a1.dev103</a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
     <li class="nav-item nav-item-0"><a href="index.html">
         <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
         </a><i class="fa fa-angle-double-right" style="color: #a2a7b3; text-shadow: none;"></i></li>
 
           <li class="nav-item nav-item-1"><a href="methods.html" >Theoretical Methods: SCF to FCI</a><i class="fa fa-angle-double-right" style="color: #a2a7b3; text-shadow: none;"></i></li>
-        <li class="nav-item nav-item-this"><a href="">DLPNO-CCSD(T): Domain-Based Local Pair Natural Orbital CCSD(T)</a></li> 
+        <li class="nav-item nav-item-this"><a href="">DLPNO Coupled-Cluster Methods Through CCSDTQ</a></li> 
       </ul>
     </div>
     </div>
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2007-2026, The Psi4 Project.
-      Last updated on Thursday, 24 December 2026 06:47AM.
+      Last updated on Saturday, 26 December 2026 12:29AM.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
     </div>
     <!-- cloud_sptheme 1.4 -->
