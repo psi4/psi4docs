@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" type="text/css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noticia+Text:400,i,b,bi|Open+Sans:400,i,b,bi|Roboto+Mono:400,i,b,bi&amp;display=swap" type="text/css" />
     
-    <script src="../../../../_static/documentation_options.js?v=f9b24972"></script>
+    <script src="../../../../_static/documentation_options.js?v=1cdcc122"></script>
     <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -90,7 +90,7 @@
     <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
     <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/_modules/psi4/driver/procrouting/proc.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
-    <li><a href="http://github.com/psi4/psi4/tree/0a348d4">1.12a1.dev102</a></li>
+    <li><a href="http://github.com/psi4/psi4/tree/ef49234">1.12a1.dev103</a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
     <li class="nav-item nav-item-0"><a href="../../../../index.html">
         <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
@@ -4627,209 +4627,162 @@
     <span class="k">return</span> <span class="n">dfep2_wfn</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">run_dlpnomp2</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Function encoding sequence of PSI module calls for</span>
-<span class="sd">    a DLPNO-MP2 calculation.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_dlpno</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run the standalone DLPNO-MP2 method and the DLPNO coupled-cluster hierarchy through DLPNO-CCSDTQ."""</span>
 
-<span class="sd">    """</span>
+    <span class="n">method_name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">methods</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"dlpno-mp2"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"MP2"</span><span class="p">,</span>
+            <span class="s2">"banner"</span><span class="p">:</span> <span class="s2">"DLPNO-MP2"</span><span class="p">,</span>
+            <span class="s2">"aux_basis"</span><span class="p">:</span> <span class="s2">"DF_BASIS_MP2"</span><span class="p">,</span>
+            <span class="s2">"energy_label"</span><span class="p">:</span> <span class="s2">"MP2"</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"scs-dlpno-mp2"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"MP2"</span><span class="p">,</span>
+            <span class="s2">"banner"</span><span class="p">:</span> <span class="s2">"DLPNO-MP2"</span><span class="p">,</span>
+            <span class="s2">"aux_basis"</span><span class="p">:</span> <span class="s2">"DF_BASIS_MP2"</span><span class="p">,</span>
+            <span class="s2">"energy_label"</span><span class="p">:</span> <span class="s2">"SCS-MP2"</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"dlpno-ccsd"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"CCSD"</span><span class="p">,</span>
+            <span class="s2">"banner"</span><span class="p">:</span> <span class="s2">"DLPNO-CCSD"</span><span class="p">,</span>
+            <span class="s2">"aux_basis"</span><span class="p">:</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">,</span>
+            <span class="s2">"energy_label"</span><span class="p">:</span> <span class="s2">"CCSD"</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"dlpno-ccsd(t0)"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"CCSD(T)"</span><span class="p">,</span>
+            <span class="s2">"banner"</span><span class="p">:</span> <span class="s2">"DLPNO-CCSD(T0)"</span><span class="p">,</span>
+            <span class="s2">"aux_basis"</span><span class="p">:</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">,</span>
+            <span class="s2">"energy_label"</span><span class="p">:</span> <span class="s2">"CCSD(T0)"</span><span class="p">,</span>
+            <span class="s2">"t0"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"dlpno-ccsd(t)"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"CCSD(T)"</span><span class="p">,</span>
+            <span class="s2">"banner"</span><span class="p">:</span> <span class="s2">"DLPNO-CCSD(T)"</span><span class="p">,</span>
+            <span class="s2">"aux_basis"</span><span class="p">:</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">,</span>
+            <span class="s2">"energy_label"</span><span class="p">:</span> <span class="s2">"CCSD(T)"</span><span class="p">,</span>
+            <span class="s2">"t0"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"dlpno-ccsdt"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"CCSDT"</span><span class="p">,</span>
+            <span class="s2">"banner"</span><span class="p">:</span> <span class="s2">"DLPNO-CCSDT"</span><span class="p">,</span>
+            <span class="s2">"aux_basis"</span><span class="p">:</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">,</span>
+            <span class="s2">"energy_label"</span><span class="p">:</span> <span class="s2">"CCSDT"</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"dlpno-ccsdt(q0)"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"CCSDT(Q)"</span><span class="p">,</span>
+            <span class="s2">"banner"</span><span class="p">:</span> <span class="s2">"DLPNO-CCSDT(Q0)"</span><span class="p">,</span>
+            <span class="s2">"aux_basis"</span><span class="p">:</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">,</span>
+            <span class="s2">"energy_label"</span><span class="p">:</span> <span class="s2">"CCSDT(Q0)"</span><span class="p">,</span>
+            <span class="s2">"q0"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"dlpno-ccsdt(q)"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"CCSDT(Q)"</span><span class="p">,</span>
+            <span class="s2">"banner"</span><span class="p">:</span> <span class="s2">"DLPNO-CCSDT(Q)"</span><span class="p">,</span>
+            <span class="s2">"aux_basis"</span><span class="p">:</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">,</span>
+            <span class="s2">"energy_label"</span><span class="p">:</span> <span class="s2">"CCSDT(Q)"</span><span class="p">,</span>
+            <span class="s2">"q0"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"dlpno-ccsdtq"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"CCSDTQ"</span><span class="p">,</span>
+            <span class="s2">"banner"</span><span class="p">:</span> <span class="s2">"DLPNO-CCSDTQ"</span><span class="p">,</span>
+            <span class="s2">"aux_basis"</span><span class="p">:</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">,</span>
+            <span class="s2">"energy_label"</span><span class="p">:</span> <span class="s2">"CCSDTQ"</span><span class="p">,</span>
+            <span class="s2">"q0"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="n">method_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">methods</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unrecognized DLPNO method '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'."</span><span class="p">)</span>
+
+    <span class="n">method</span> <span class="o">=</span> <span class="n">methods</span><span class="p">[</span><span class="n">method_name</span><span class="p">]</span>
     <span class="n">optstash</span> <span class="o">=</span> <span class="n">p4util</span><span class="o">.</span><span class="n">OptionsState</span><span class="p">(</span>
-        <span class="p">[</span><span class="s1">'DF_BASIS_MP2'</span><span class="p">],</span>
-        <span class="p">[</span><span class="s1">'SCF_TYPE'</span><span class="p">],</span>
-        <span class="p">[</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DLPNO_ALGORITHM"</span><span class="p">])</span>
-
-    <span class="c1"># Alter default algorithm (if not set by user)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">core</span><span class="o">.</span><span class="n">has_global_option_changed</span><span class="p">(</span><span class="s1">'SCF_TYPE'</span><span class="p">):</span>
-        <span class="n">core</span><span class="o">.</span><span class="n">set_global_option</span><span class="p">(</span><span class="s1">'SCF_TYPE'</span><span class="p">,</span> <span class="s1">'DF'</span><span class="p">)</span>
-        <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s2">"""    SCF Algorithm Type (re)set to DF.</span><span class="se">\n</span><span class="s2">"""</span><span class="p">)</span>
-
-    <span class="c1"># DLPNO-MP2 is only DF</span>
-    <span class="k">if</span> <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s1">'MP2_TYPE'</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"DF"</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">"""  DLPNO-MP2 is only implemented with density fitting.</span><span class="se">\n</span><span class="s2">"""</span>
-<span class="w">                              </span><span class="sd">"""  'mp2_type' must be set to 'DF'.\n"""</span><span class="p">)</span>
-
-    <span class="c1"># Bypass the scf call if a reference wavefunction is given</span>
-    <span class="n">ref_wfn</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'ref_wfn'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">ref_wfn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">molecule</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'molecule'</span><span class="p">,</span> <span class="n">core</span><span class="o">.</span><span class="n">get_active_molecule</span><span class="p">())</span>
-        <span class="c1"># We need to force SCF to run in c1 for DLPNO methods</span>
-        <span class="c1"># TODO: Investigate why local DF domains are not properly assigned</span>
-        <span class="c1"># when the preceding SCF is NOT run in c1</span>
-        <span class="k">if</span> <span class="n">molecule</span><span class="o">.</span><span class="n">schoenflies_symbol</span><span class="p">()</span> <span class="o">!=</span> <span class="s1">'c1'</span><span class="p">:</span>
-            <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s2">"""</span><span class="se">\n</span><span class="s2">  A requested method does not make use of molecular symmetry: """</span>
-<span class="w">                           </span><span class="sd">"""further calculations in C1 point group.\n\n"""</span><span class="p">)</span>
-            <span class="n">molecule</span><span class="o">.</span><span class="n">reset_point_group</span><span class="p">(</span><span class="s2">"c1"</span><span class="p">)</span>
-            <span class="n">molecule</span><span class="o">.</span><span class="n">update_geometry</span><span class="p">()</span>
-
-        <span class="n">ref_wfn</span> <span class="o">=</span> <span class="n">scf_helper</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">use_c1</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>  <span class="c1"># C1 certified</span>
-    <span class="k">elif</span> <span class="n">ref_wfn</span><span class="o">.</span><span class="n">molecule</span><span class="p">()</span><span class="o">.</span><span class="n">schoenflies_symbol</span><span class="p">()</span> <span class="o">!=</span> <span class="s1">'c1'</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">"""  DLPNO-MP2 does not make use of molecular symmetry: """</span>
-<span class="w">                              </span><span class="sd">"""reference wavefunction must be C1.\n"""</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s1">'REFERENCE'</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"RHF"</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">"DLPNO-MP2 is not available for </span><span class="si">%s</span><span class="s2"> references."</span><span class="p">,</span>
-                              <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s1">'REFERENCE'</span><span class="p">))</span>
-
-    <span class="n">core</span><span class="o">.</span><span class="n">tstart</span><span class="p">()</span>
-    <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
-    <span class="n">p4util</span><span class="o">.</span><span class="n">banner</span><span class="p">(</span><span class="s1">'DLPNO-MP2'</span><span class="p">)</span>
-    <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
-
-    <span class="n">aux_basis</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">BasisSet</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">ref_wfn</span><span class="o">.</span><span class="n">molecule</span><span class="p">(),</span> <span class="s2">"DF_BASIS_MP2"</span><span class="p">,</span>
-                                    <span class="n">core</span><span class="o">.</span><span class="n">get_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DF_BASIS_MP2"</span><span class="p">),</span>
-                                    <span class="s2">"RIFIT"</span><span class="p">,</span> <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s1">'BASIS'</span><span class="p">))</span>
-    <span class="n">ref_wfn</span><span class="o">.</span><span class="n">set_basisset</span><span class="p">(</span><span class="s2">"DF_BASIS_MP2"</span><span class="p">,</span> <span class="n">aux_basis</span><span class="p">)</span>
-
-    <span class="n">core</span><span class="o">.</span><span class="n">set_local_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DLPNO_ALGORITHM"</span><span class="p">,</span> <span class="s2">"MP2"</span><span class="p">)</span>
-
-    <span class="n">dlpnomp2_wfn</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">dlpno</span><span class="p">(</span><span class="n">ref_wfn</span><span class="p">)</span>
-    <span class="n">dlpnomp2_wfn</span><span class="o">.</span><span class="n">compute_energy</span><span class="p">()</span>
-
-    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'scs-dlpno-mp2'</span><span class="p">:</span>
-        <span class="n">dlpnomp2_wfn</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="s1">'CURRENT ENERGY'</span><span class="p">,</span> <span class="n">dlpnomp2_wfn</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">'SCS-MP2 TOTAL ENERGY'</span><span class="p">))</span>
-        <span class="n">dlpnomp2_wfn</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="s1">'CURRENT CORRELATION ENERGY'</span><span class="p">,</span> <span class="n">dlpnomp2_wfn</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">'SCS-MP2 CORRELATION ENERGY'</span><span class="p">))</span>
-
-    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'dlpno-mp2'</span><span class="p">:</span>
-        <span class="n">dlpnomp2_wfn</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="s1">'CURRENT ENERGY'</span><span class="p">,</span> <span class="n">dlpnomp2_wfn</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">'MP2 TOTAL ENERGY'</span><span class="p">))</span>
-        <span class="n">dlpnomp2_wfn</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="s1">'CURRENT CORRELATION ENERGY'</span><span class="p">,</span> <span class="n">dlpnomp2_wfn</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">'MP2 CORRELATION ENERGY'</span><span class="p">))</span>
-
-    <span class="c1"># Shove variables into global space</span>
-    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">dlpnomp2_wfn</span><span class="o">.</span><span class="n">variables</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">core</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
-
-    <span class="n">optstash</span><span class="o">.</span><span class="n">restore</span><span class="p">()</span>
-    <span class="n">core</span><span class="o">.</span><span class="n">tstop</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">dlpnomp2_wfn</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">run_dlpnoccsd</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Function encoding sequence of PSI module calls for</span>
-<span class="sd">    a DLPNO-CCSD calculation.</span>
-
-<span class="sd">    """</span>
-    <span class="n">optstash</span> <span class="o">=</span> <span class="n">p4util</span><span class="o">.</span><span class="n">OptionsState</span><span class="p">(</span>
-        <span class="p">[</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s1">'DF_BASIS_CC'</span><span class="p">],</span>
-        <span class="p">[</span><span class="s1">'SCF_TYPE'</span><span class="p">],</span>
-        <span class="p">[</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DLPNO_ALGORITHM"</span><span class="p">])</span>
-
-    <span class="c1"># Alter default algorithm (if not set by user)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">core</span><span class="o">.</span><span class="n">has_global_option_changed</span><span class="p">(</span><span class="s1">'SCF_TYPE'</span><span class="p">):</span>
-        <span class="n">core</span><span class="o">.</span><span class="n">set_global_option</span><span class="p">(</span><span class="s1">'SCF_TYPE'</span><span class="p">,</span> <span class="s1">'DF'</span><span class="p">)</span>
-        <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s2">"""    SCF Algorithm Type (re)set to DF.</span><span class="se">\n</span><span class="s2">"""</span><span class="p">)</span>
-
-    <span class="c1"># Bypass the scf call if a reference wavefunction is given</span>
-    <span class="n">ref_wfn</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'ref_wfn'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">ref_wfn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">molecule</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'molecule'</span><span class="p">,</span> <span class="n">core</span><span class="o">.</span><span class="n">get_active_molecule</span><span class="p">())</span>
-        <span class="c1"># We need to force SCF to run in c1 for DLPNO methods</span>
-        <span class="c1"># TODO: Investigate why local DF domains are not properly assigned</span>
-        <span class="c1"># when the preceding SCF is NOT run in c1</span>
-        <span class="k">if</span> <span class="n">molecule</span><span class="o">.</span><span class="n">schoenflies_symbol</span><span class="p">()</span> <span class="o">!=</span> <span class="s1">'c1'</span><span class="p">:</span>
-            <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s2">"""</span><span class="se">\n</span><span class="s2">  A requested method does not make use of molecular symmetry: """</span>
-<span class="w">                           </span><span class="sd">"""further calculations in C1 point group.\n\n"""</span><span class="p">)</span>
-            <span class="n">molecule</span><span class="o">.</span><span class="n">reset_point_group</span><span class="p">(</span><span class="s2">"c1"</span><span class="p">)</span>
-            <span class="n">molecule</span><span class="o">.</span><span class="n">update_geometry</span><span class="p">()</span>
-
-        <span class="n">ref_wfn</span> <span class="o">=</span> <span class="n">scf_helper</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">use_c1</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>  <span class="c1"># C1 certified</span>
-    <span class="k">elif</span> <span class="n">ref_wfn</span><span class="o">.</span><span class="n">molecule</span><span class="p">()</span><span class="o">.</span><span class="n">schoenflies_symbol</span><span class="p">()</span> <span class="o">!=</span> <span class="s1">'c1'</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">"""  DLPNO-CCSD does not make use of molecular symmetry: """</span>
-<span class="w">                              </span><span class="sd">"""reference wavefunction must be C1.\n"""</span><span class="p">)</span>
-    
-    <span class="k">if</span> <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s1">'REFERENCE'</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"RHF"</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">"DLPNO-CCSD is not available for </span><span class="si">%s</span><span class="s2"> references."</span><span class="p">,</span>
-                              <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s1">'REFERENCE'</span><span class="p">))</span>
-    
-    <span class="n">core</span><span class="o">.</span><span class="n">tstart</span><span class="p">()</span>
-    <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
-    <span class="n">p4util</span><span class="o">.</span><span class="n">banner</span><span class="p">(</span><span class="s1">'DLPNO-CCSD'</span><span class="p">)</span>
-    <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
-
-    <span class="n">aux_basis</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">BasisSet</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">ref_wfn</span><span class="o">.</span><span class="n">molecule</span><span class="p">(),</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">,</span>
-                                    <span class="n">core</span><span class="o">.</span><span class="n">get_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">),</span>
-                                    <span class="s2">"RIFIT"</span><span class="p">,</span> <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s1">'BASIS'</span><span class="p">))</span>
-    <span class="n">ref_wfn</span><span class="o">.</span><span class="n">set_basisset</span><span class="p">(</span><span class="s2">"DF_BASIS_CC"</span><span class="p">,</span> <span class="n">aux_basis</span><span class="p">)</span>
-
-    <span class="n">core</span><span class="o">.</span><span class="n">set_local_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DLPNO_ALGORITHM"</span><span class="p">,</span> <span class="s2">"CCSD"</span><span class="p">)</span>
-
-    <span class="n">dlpnoccsd_wfn</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">dlpno</span><span class="p">(</span><span class="n">ref_wfn</span><span class="p">)</span>
-    <span class="n">dlpnoccsd_wfn</span><span class="o">.</span><span class="n">compute_energy</span><span class="p">()</span>
-
-    <span class="n">dlpnoccsd_wfn</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="s1">'CURRENT ENERGY'</span><span class="p">,</span> <span class="n">dlpnoccsd_wfn</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">'CCSD TOTAL ENERGY'</span><span class="p">))</span>
-    <span class="n">dlpnoccsd_wfn</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="s1">'CURRENT CORRELATION ENERGY'</span><span class="p">,</span> <span class="n">dlpnoccsd_wfn</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">'CCSD CORRELATION ENERGY'</span><span class="p">))</span>
-
-    <span class="c1"># Shove variables into global space</span>
-    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">dlpnoccsd_wfn</span><span class="o">.</span><span class="n">variables</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">core</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
-
-    <span class="n">optstash</span><span class="o">.</span><span class="n">restore</span><span class="p">()</span>
-    <span class="n">core</span><span class="o">.</span><span class="n">tstop</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">dlpnoccsd_wfn</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">run_dlpnoccsd_t</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Function encoding sequence of PSI module calls for</span>
-<span class="sd">    a DLPNO-CCSD(T0)/(T) calculation.</span>
-
-<span class="sd">    """</span>
-    <span class="n">optstash</span> <span class="o">=</span> <span class="n">p4util</span><span class="o">.</span><span class="n">OptionsState</span><span class="p">(</span>
-        <span class="p">[</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s1">'DF_BASIS_CC'</span><span class="p">],</span>
-        <span class="p">[</span><span class="s1">'SCF_TYPE'</span><span class="p">],</span>
+        <span class="p">[</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DF_BASIS_MP2"</span><span class="p">],</span>
+        <span class="p">[</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">],</span>
+        <span class="p">[</span><span class="s2">"SCF_TYPE"</span><span class="p">],</span>
         <span class="p">[</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DLPNO_ALGORITHM"</span><span class="p">],</span>
-        <span class="p">[</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"T0_APPROXIMATION"</span><span class="p">])</span>
+        <span class="p">[</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"T0_APPROXIMATION"</span><span class="p">],</span>
+        <span class="p">[</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"Q0_APPROXIMATION"</span><span class="p">],</span>
+    <span class="p">)</span>
 
-    <span class="c1"># Alter default algorithm (if not set by user)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">core</span><span class="o">.</span><span class="n">has_global_option_changed</span><span class="p">(</span><span class="s1">'SCF_TYPE'</span><span class="p">):</span>
-        <span class="n">core</span><span class="o">.</span><span class="n">set_global_option</span><span class="p">(</span><span class="s1">'SCF_TYPE'</span><span class="p">,</span> <span class="s1">'DF'</span><span class="p">)</span>
-        <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s2">"""    SCF Algorithm Type (re)set to DF.</span><span class="se">\n</span><span class="s2">"""</span><span class="p">)</span>
+    <span class="n">timer_started</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">core</span><span class="o">.</span><span class="n">has_global_option_changed</span><span class="p">(</span><span class="s2">"SCF_TYPE"</span><span class="p">):</span>
+            <span class="n">core</span><span class="o">.</span><span class="n">set_global_option</span><span class="p">(</span><span class="s2">"SCF_TYPE"</span><span class="p">,</span> <span class="s2">"DF"</span><span class="p">)</span>
+            <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s2">"    SCF Algorithm Type (re)set to DF.</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="c1"># Bypass the scf call if a reference wavefunction is given</span>
-    <span class="n">ref_wfn</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'ref_wfn'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">ref_wfn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">molecule</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'molecule'</span><span class="p">,</span> <span class="n">core</span><span class="o">.</span><span class="n">get_active_molecule</span><span class="p">())</span>
-        <span class="c1"># We need to force SCF to run in c1 for DLPNO methods</span>
-        <span class="c1"># TODO: Investigate why local DF domains are not properly assigned</span>
-        <span class="c1"># when the preceding SCF is NOT run in c1</span>
-        <span class="k">if</span> <span class="n">molecule</span><span class="o">.</span><span class="n">schoenflies_symbol</span><span class="p">()</span> <span class="o">!=</span> <span class="s1">'c1'</span><span class="p">:</span>
-            <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s2">"""</span><span class="se">\n</span><span class="s2">  A requested method does not make use of molecular symmetry: """</span>
-<span class="w">                           </span><span class="sd">"""further calculations in C1 point group.\n\n"""</span><span class="p">)</span>
-            <span class="n">molecule</span><span class="o">.</span><span class="n">reset_point_group</span><span class="p">(</span><span class="s2">"c1"</span><span class="p">)</span>
-            <span class="n">molecule</span><span class="o">.</span><span class="n">update_geometry</span><span class="p">()</span>
-            
-        <span class="n">ref_wfn</span> <span class="o">=</span> <span class="n">scf_helper</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">use_c1</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>  <span class="c1"># C1 certified</span>
-    <span class="k">elif</span> <span class="n">ref_wfn</span><span class="o">.</span><span class="n">molecule</span><span class="p">()</span><span class="o">.</span><span class="n">schoenflies_symbol</span><span class="p">()</span> <span class="o">!=</span> <span class="s1">'c1'</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">"""  DLPNO-CCSD(T) does not make use of molecular symmetry: """</span>
-<span class="w">                              </span><span class="sd">"""reference wavefunction must be C1.\n"""</span><span class="p">)</span>
-    
-    <span class="k">if</span> <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s1">'REFERENCE'</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"RHF"</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">"DLPNO-CCSD(T) is not available for </span><span class="si">%s</span><span class="s2"> references."</span><span class="p">,</span>
-                              <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s1">'REFERENCE'</span><span class="p">))</span>
-    
-    <span class="n">core</span><span class="o">.</span><span class="n">tstart</span><span class="p">()</span>
-    <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
-    <span class="n">p4util</span><span class="o">.</span><span class="n">banner</span><span class="p">(</span><span class="s1">'DLPNO-CCSD(T)'</span><span class="p">)</span>
-    <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">method</span><span class="p">[</span><span class="s2">"algorithm"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"MP2"</span> <span class="ow">and</span> <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s2">"MP2_TYPE"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"DF"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span>
+                <span class="s2">"DLPNO-MP2 is only implemented with density fitting. "</span>
+                <span class="s2">"'mp2_type' must be set to 'DF'."</span>
+            <span class="p">)</span>
 
-    <span class="n">aux_basis</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">BasisSet</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">ref_wfn</span><span class="o">.</span><span class="n">molecule</span><span class="p">(),</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">,</span>
-                                    <span class="n">core</span><span class="o">.</span><span class="n">get_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DF_BASIS_CC"</span><span class="p">),</span>
-                                    <span class="s2">"RIFIT"</span><span class="p">,</span> <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s1">'BASIS'</span><span class="p">))</span>
-    <span class="n">ref_wfn</span><span class="o">.</span><span class="n">set_basisset</span><span class="p">(</span><span class="s2">"DF_BASIS_CC"</span><span class="p">,</span> <span class="n">aux_basis</span><span class="p">)</span>
+        <span class="c1"># The DLPNO module checks the global option, while the SCF runs with its own one,</span>
+        <span class="c1"># which falls back to the global value. Check both before starting the SCF.</span>
+        <span class="n">ref_wfn</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'ref_wfn'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">references</span> <span class="o">=</span> <span class="p">[</span><span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s2">"REFERENCE"</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">ref_wfn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">references</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">core</span><span class="o">.</span><span class="n">get_option</span><span class="p">(</span><span class="s2">"SCF"</span><span class="p">,</span> <span class="s2">"REFERENCE"</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">reference</span> <span class="ow">in</span> <span class="n">references</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">reference</span> <span class="o">!=</span> <span class="s2">"RHF"</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method</span><span class="p">[</span><span class="s1">'banner'</span><span class="p">]</span><span class="si">}</span><span class="s2"> is not available for </span><span class="si">{</span><span class="n">reference</span><span class="si">}</span><span class="s2"> references."</span><span class="p">)</span>
 
-    <span class="n">core</span><span class="o">.</span><span class="n">set_local_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DLPNO_ALGORITHM"</span><span class="p">,</span> <span class="s2">"CCSD(T)"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"dlpno-ccsd(t0)"</span><span class="p">:</span>
-        <span class="n">core</span><span class="o">.</span><span class="n">set_local_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"T0_APPROXIMATION"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">core</span><span class="o">.</span><span class="n">set_local_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"T0_APPROXIMATION"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="c1"># Every DLPNO implementation currently expects a C1 reference because its sparse</span>
+        <span class="c1"># orbital, pair, triplet, and quadruplet domains do not carry irrep block structure.</span>
+        <span class="k">if</span> <span class="n">ref_wfn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ref_wfn</span> <span class="o">=</span> <span class="n">scf_helper</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">use_c1</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>  <span class="c1"># C1 certified</span>
+        <span class="k">if</span> <span class="n">ref_wfn</span><span class="o">.</span><span class="n">molecule</span><span class="p">()</span><span class="o">.</span><span class="n">schoenflies_symbol</span><span class="p">()</span> <span class="o">!=</span> <span class="s1">'c1'</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span><span class="si">{</span><span class="n">method</span><span class="p">[</span><span class="s1">'banner'</span><span class="p">]</span><span class="si">}</span><span class="s2"> does not make use of molecular symmetry: """</span>
+<span class="w">                                      </span><span class="sd">"""reference wavefunction must be C1.\n"""</span><span class="p">)</span>
 
-    <span class="n">dlpnoccsd_t_wfn</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">dlpno</span><span class="p">(</span><span class="n">ref_wfn</span><span class="p">)</span>
-    <span class="n">dlpnoccsd_t_wfn</span><span class="o">.</span><span class="n">compute_energy</span><span class="p">()</span>
+        <span class="c1"># Check the wavefunction itself, since a user-supplied one need not match the options.</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">ref_wfn</span><span class="o">.</span><span class="n">same_a_b_orbs</span><span class="p">()</span> <span class="ow">and</span> <span class="n">ref_wfn</span><span class="o">.</span><span class="n">same_a_b_dens</span><span class="p">()):</span>
+            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method</span><span class="p">[</span><span class="s1">'banner'</span><span class="p">]</span><span class="si">}</span><span class="s2"> requires a closed-shell RHF reference wavefunction."</span><span class="p">)</span>
 
-    <span class="n">dlpnoccsd_t_wfn</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="s1">'CURRENT ENERGY'</span><span class="p">,</span> <span class="n">dlpnoccsd_t_wfn</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">'CCSD(T) TOTAL ENERGY'</span><span class="p">))</span>
-    <span class="n">dlpnoccsd_t_wfn</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="s1">'CURRENT CORRELATION ENERGY'</span><span class="p">,</span> <span class="n">dlpnoccsd_t_wfn</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">'CCSD(T) CORRELATION ENERGY'</span><span class="p">))</span>
+        <span class="n">core</span><span class="o">.</span><span class="n">tstart</span><span class="p">()</span>
+        <span class="n">timer_started</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">p4util</span><span class="o">.</span><span class="n">banner</span><span class="p">(</span><span class="n">method</span><span class="p">[</span><span class="s2">"banner"</span><span class="p">])</span>
+        <span class="n">core</span><span class="o">.</span><span class="n">print_out</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="c1"># Shove variables into global space</span>
-    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">dlpnoccsd_t_wfn</span><span class="o">.</span><span class="n">variables</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">core</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+        <span class="n">aux_basis_name</span> <span class="o">=</span> <span class="n">method</span><span class="p">[</span><span class="s2">"aux_basis"</span><span class="p">]</span>
+        <span class="n">aux_basis</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">BasisSet</span><span class="o">.</span><span class="n">build</span><span class="p">(</span>
+            <span class="n">ref_wfn</span><span class="o">.</span><span class="n">molecule</span><span class="p">(),</span>
+            <span class="n">aux_basis_name</span><span class="p">,</span>
+            <span class="n">core</span><span class="o">.</span><span class="n">get_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="n">aux_basis_name</span><span class="p">),</span>
+            <span class="s2">"RIFIT"</span><span class="p">,</span>
+            <span class="n">core</span><span class="o">.</span><span class="n">get_global_option</span><span class="p">(</span><span class="s2">"BASIS"</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">ref_wfn</span><span class="o">.</span><span class="n">set_basisset</span><span class="p">(</span><span class="n">aux_basis_name</span><span class="p">,</span> <span class="n">aux_basis</span><span class="p">)</span>
 
-    <span class="n">optstash</span><span class="o">.</span><span class="n">restore</span><span class="p">()</span>
-    <span class="n">core</span><span class="o">.</span><span class="n">tstop</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">dlpnoccsd_t_wfn</span>
+        <span class="n">algorithm</span> <span class="o">=</span> <span class="n">method</span><span class="p">[</span><span class="s2">"algorithm"</span><span class="p">]</span>
+        <span class="n">core</span><span class="o">.</span><span class="n">set_local_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"DLPNO_ALGORITHM"</span><span class="p">,</span> <span class="n">algorithm</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="s2">"t0"</span> <span class="ow">in</span> <span class="n">method</span><span class="p">:</span>
+            <span class="n">core</span><span class="o">.</span><span class="n">set_local_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"T0_APPROXIMATION"</span><span class="p">,</span> <span class="n">method</span><span class="p">[</span><span class="s2">"t0"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="s2">"q0"</span> <span class="ow">in</span> <span class="n">method</span><span class="p">:</span>
+            <span class="n">core</span><span class="o">.</span><span class="n">set_local_option</span><span class="p">(</span><span class="s2">"DLPNO"</span><span class="p">,</span> <span class="s2">"Q0_APPROXIMATION"</span><span class="p">,</span> <span class="n">method</span><span class="p">[</span><span class="s2">"q0"</span><span class="p">])</span>
+
+        <span class="n">dlpno_wfn</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">dlpno</span><span class="p">(</span><span class="n">ref_wfn</span><span class="p">)</span>
+        <span class="n">dlpno_wfn</span><span class="o">.</span><span class="n">compute_energy</span><span class="p">()</span>
+
+        <span class="n">energy_label</span> <span class="o">=</span> <span class="n">method</span><span class="p">[</span><span class="s2">"energy_label"</span><span class="p">]</span>
+        <span class="n">dlpno_wfn</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="s2">"CURRENT ENERGY"</span><span class="p">,</span> <span class="n">dlpno_wfn</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">energy_label</span><span class="si">}</span><span class="s2"> TOTAL ENERGY"</span><span class="p">))</span>
+        <span class="n">dlpno_wfn</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span>
+            <span class="s2">"CURRENT CORRELATION ENERGY"</span><span class="p">,</span>
+            <span class="n">dlpno_wfn</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">energy_label</span><span class="si">}</span><span class="s2"> CORRELATION ENERGY"</span><span class="p">),</span>
+        <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">variable</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">dlpno_wfn</span><span class="o">.</span><span class="n">variables</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">core</span><span class="o">.</span><span class="n">set_variable</span><span class="p">(</span><span class="n">variable</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">dlpno_wfn</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">timer_started</span><span class="p">:</span>
+            <span class="n">core</span><span class="o">.</span><span class="n">tstop</span><span class="p">()</span>
+        <span class="n">optstash</span><span class="o">.</span><span class="n">restore</span><span class="p">()</span>
+
 
 <span class="k">def</span><span class="w"> </span><span class="nf">run_mp2f12</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Function encoding sequence of PSI module calls</span>
@@ -6151,7 +6104,7 @@
     <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
     <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/_modules/psi4/driver/procrouting/proc.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
-    <li><a href="http://github.com/psi4/psi4/tree/0a348d4">1.12a1.dev102</a></li>
+    <li><a href="http://github.com/psi4/psi4/tree/ef49234">1.12a1.dev103</a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
     <li class="nav-item nav-item-0"><a href="../../../../index.html">
         <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
@@ -6165,7 +6118,7 @@
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2007-2026, The Psi4 Project.
-      Last updated on Thursday, 24 December 2026 06:47AM.
+      Last updated on Saturday, 26 December 2026 12:29AM.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
     </div>
     <!-- cloud_sptheme 1.4 -->

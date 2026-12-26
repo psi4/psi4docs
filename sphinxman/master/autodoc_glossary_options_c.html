@@ -46,7 +46,7 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" type="text/css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noticia+Text:400,i,b,bi|Open+Sans:400,i,b,bi|Roboto+Mono:400,i,b,bi&amp;display=swap" type="text/css" />
     
-    <script src="_static/documentation_options.js?v=f9b24972"></script>
+    <script src="_static/documentation_options.js?v=1cdcc122"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -101,7 +101,7 @@
     <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
     <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/autodoc_glossary_options_c.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
-    <li><a href="http://github.com/psi4/psi4/tree/0a348d4">1.12a1.dev102</a></li>
+    <li><a href="http://github.com/psi4/psi4/tree/ef49234">1.12a1.dev103</a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
     <li class="nav-item nav-item-0"><a href="index.html">
         <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
@@ -2944,10 +2944,10 @@
 <li><p><strong>Default</strong>: 2</p></li>
 </ul>
 </dd>
-<dt id="term-DLPNO_ALGORITHM-DLPNO">DLPNO_ALGORITHM (DLPNO)<a class="headerlink" href="#term-DLPNO_ALGORITHM-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Which DLPNO Algorithm to run (not set by user)</p>
+<dt id="term-DLPNO_ALGORITHM-DLPNO">DLPNO_ALGORITHM (DLPNO)<a class="headerlink" href="#term-DLPNO_ALGORITHM-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — DLPNO algorithm selected by the driver (not set directly by the user)</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: string</p></li>
-<li><p><strong>Possible Values</strong>: MP2, CCSD, CCSD(T)</p></li>
+<li><p><strong>Possible Values</strong>: MP2, CCSD, CCSD(T), CCSDT, CCSDT(Q), CCSDTQ</p></li>
 <li><p><strong>Default</strong>: CCSD(T)</p></li>
 </ul>
 </dd>
@@ -2957,6 +2957,42 @@
 <li><p><strong>Default</strong>: 1.0e-10</p></li>
 </ul>
 </dd>
+<dt id="term-DLPNO_CCSDT_DAMPING-DLPNO">DLPNO_CCSDT_DAMPING (DLPNO)<a class="headerlink" href="#term-DLPNO_CCSDT_DAMPING-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Damping for amplitude updates in DLPNO-CCSDT iterations: the fraction (0 &lt;= x &lt; 1) of the previous amplitude retained. Applied to a T1, T2, or T3 block only when its residual grew since that block’s previous update. Experimental; zero (the default) disables damping.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 0.0</p></li>
+</ul>
+</dd>
+<dt id="term-DLPNO_CCSDT_DISK_INTS-DLPNO">DLPNO_CCSDT_DISK_INTS (DLPNO)<a class="headerlink" href="#term-DLPNO_CCSDT_DISK_INTS-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Write expensive DLPNO-CCSDT TNO integrals to disk? Defaults to true for DLPNO-CCSDTQ only, which retains these integrals during quadruples iterations.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: <a class="reference internal" href="notes_c.html#op-c-boolean"><span class="std std-ref">boolean</span></a></p></li>
+<li><p><strong>Default</strong>: false</p></li>
+</ul>
+</dd>
+<dt id="term-DLPNO_CCSDT_MICROITERATIONS-DLPNO">DLPNO_CCSDT_MICROITERATIONS (DLPNO)<a class="headerlink" href="#term-DLPNO_CCSDT_MICROITERATIONS-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Number of T1/T2 microiteration updates per full-triples iteration (increase this value for systems with strong multireference character)</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: integer</p></li>
+<li><p><strong>Default</strong>: 3</p></li>
+</ul>
+</dd>
+<dt id="term-DLPNO_CCSDTQ_DAMPING-DLPNO">DLPNO_CCSDTQ_DAMPING (DLPNO)<a class="headerlink" href="#term-DLPNO_CCSDTQ_DAMPING-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Damping for amplitude updates in DLPNO-CCSDTQ iterations: the fraction (0 &lt;= x &lt; 1) of the previous amplitude retained. Applied to a T1, T2, T3, or T4 block only when its residual grew since that block’s previous update. Experimental; zero (the default) disables damping.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 0.0</p></li>
+</ul>
+</dd>
+<dt id="term-DLPNO_CCSDTQ_DISK_INTS-DLPNO">DLPNO_CCSDTQ_DISK_INTS (DLPNO)<a class="headerlink" href="#term-DLPNO_CCSDTQ_DISK_INTS-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Write expensive DLPNO-CCSDTQ QNO integrals to disk? May be enabled automatically by <code class="docutils literal notranslate"><span class="pre">DLPNO_TOGGLE_MEMORY</span></code> when the estimated peak is too large.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: <a class="reference internal" href="notes_c.html#op-c-boolean"><span class="std std-ref">boolean</span></a></p></li>
+<li><p><strong>Default</strong>: false</p></li>
+</ul>
+</dd>
+<dt id="term-DLPNO_CCSDTQ_MICROITERATIONS-DLPNO">DLPNO_CCSDTQ_MICROITERATIONS (DLPNO)<a class="headerlink" href="#term-DLPNO_CCSDTQ_MICROITERATIONS-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Number of T1/T2 microiteration updates per full-quadruples iteration (increase this value for systems with strong multireference character)</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: integer</p></li>
+<li><p><strong>Default</strong>: 3</p></li>
+</ul>
+</dd>
 <dt id="term-DLPNO_LOCAL_ORBITALS-DLPNO">DLPNO_LOCAL_ORBITALS (DLPNO)<a class="headerlink" href="#term-DLPNO_LOCAL_ORBITALS-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — Orbital localizer</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: string</p></li>
@@ -2964,13 +3000,13 @@
 <li><p><strong>Default</strong>: BOYS</p></li>
 </ul>
 </dd>
-<dt id="term-DLPNO_MAXITER-DLPNO">DLPNO_MAXITER (DLPNO)<a class="headerlink" href="#term-DLPNO_MAXITER-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — Maximum number of iterations to determine the MP2/CCSD/CCSD(T) amplitudes.</p>
+<dt id="term-DLPNO_MAXITER-DLPNO">DLPNO_MAXITER (DLPNO)<a class="headerlink" href="#term-DLPNO_MAXITER-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — Maximum number of iterations for solving DLPNO amplitude equations</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: integer</p></li>
 <li><p><strong>Default</strong>: 50</p></li>
 </ul>
 </dd>
-<dt id="term-DLPNO_TOGGLE_MEMORY-DLPNO">DLPNO_TOGGLE_MEMORY (DLPNO)<a class="headerlink" href="#term-DLPNO_TOGGLE_MEMORY-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — Perform automatic memory checks to toggle between core and disk? (NOT recommended to change this for average user).</p>
+<dt id="term-DLPNO_TOGGLE_MEMORY-DLPNO">DLPNO_TOGGLE_MEMORY (DLPNO)<a class="headerlink" href="#term-DLPNO_TOGGLE_MEMORY-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — Automatically adjust storage and DIIS settings to fit the available memory. DLPNO-CCSDT and higher methods enforce their memory checks even when this option is disabled. A stage stops if its estimated peak exceeds 90% of the allocated memory.</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: <a class="reference internal" href="notes_c.html#op-c-boolean"><span class="std std-ref">boolean</span></a></p></li>
 <li><p><strong>Default</strong>: true</p></li>
@@ -3303,7 +3339,7 @@
 <li><p><strong>Default</strong>: 1e-6</p></li>
 </ul>
 </dd>
-<dt id="term-E_CONVERGENCE-DLPNO">E_CONVERGENCE (DLPNO)<a class="headerlink" href="#term-E_CONVERGENCE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — Energy convergence criteria for local MP2/CCSD/CCSD(T) iterations</p>
+<dt id="term-E_CONVERGENCE-DLPNO">E_CONVERGENCE (DLPNO)<a class="headerlink" href="#term-E_CONVERGENCE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — Energy convergence criterion for iterative DLPNO amplitude equations</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: <a class="reference internal" href="notes_c.html#op-c-conv"><span class="std std-ref">conv double</span></a></p></li>
 <li><p><strong>Default</strong>: 1e-6</p></li>
@@ -3578,6 +3614,12 @@
 <li><p><strong>Default</strong>: false</p></li>
 </ul>
 </dd>
+<dt id="term-EXTRAPOLATE_T4-DLPNO">EXTRAPOLATE_T4 (DLPNO)<a class="headerlink" href="#term-EXTRAPOLATE_T4-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Include T4 amplitudes in DIIS extrapolation for DLPNO-CCSDTQ? May be disabled automatically by <code class="docutils literal notranslate"><span class="pre">DLPNO_TOGGLE_MEMORY</span></code> after disk-backed integrals are selected.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: <a class="reference internal" href="notes_c.html#op-c-boolean"><span class="std std-ref">boolean</span></a></p></li>
+<li><p><strong>Default</strong>: true</p></li>
+</ul>
+</dd>
 <dt id="term-F12_BETA-F12">F12_BETA (F12)<a class="headerlink" href="#term-F12_BETA-F12" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__f12.html#apdx-f12"><span class="std std-ref">F12</span></a> — Set contracted Gaussian-type geminal beta value</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
@@ -3597,13 +3639,19 @@
 <li><p><strong>Default</strong>: INCORE</p></li>
 </ul>
 </dd>
-<dt id="term-F_CUT-DLPNO">F_CUT (DLPNO)<a class="headerlink" href="#term-F_CUT-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Fock matrix threshold for treating ampltudes as coupled during local MP2 iterations</p>
+<dt id="term-F_CUT-DLPNO">F_CUT (DLPNO)<a class="headerlink" href="#term-F_CUT-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Fock matrix threshold for treating amplitudes as coupled during local MP2 iterations</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 1e-5</p></li>
 </ul>
 </dd>
-<dt id="term-F_CUT_T-DLPNO">F_CUT_T (DLPNO)<a class="headerlink" href="#term-F_CUT_T-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Fock matrix threshold for treating ampltudes as coupled during local (T) iterations</p>
+<dt id="term-F_CUT_Q-DLPNO">F_CUT_Q (DLPNO)<a class="headerlink" href="#term-F_CUT_Q-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Fock matrix threshold for treating amplitudes as coupled during local (Q) iterations</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 1.0e-3</p></li>
+</ul>
+</dd>
+<dt id="term-F_CUT_T-DLPNO">F_CUT_T (DLPNO)<a class="headerlink" href="#term-F_CUT_T-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Fock matrix threshold for treating amplitudes as coupled during local (T) iterations</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 1e-3</p></li>
@@ -5111,6 +5159,12 @@
 <li><p><strong>Default</strong>: 5</p></li>
 </ul>
 </dd>
+<dt id="term-MIN_QNOS-DLPNO">MIN_QNOS (DLPNO)<a class="headerlink" href="#term-MIN_QNOS-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Minimum number of QNOs required in each quadruplet</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: integer</p></li>
+<li><p><strong>Default</strong>: 4</p></li>
+</ul>
+</dd>
 <dt id="term-MIN_TNOS-DLPNO">MIN_TNOS (DLPNO)<a class="headerlink" href="#term-MIN_TNOS-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Minimum number of TNOs required in each triplet</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: integer</p></li>
@@ -6054,7 +6108,7 @@
 <li><p><strong>Default</strong>: 500</p></li>
 </ul>
 </dd>
-<dt id="term-PNO_CONVERGENCE-DLPNO">PNO_CONVERGENCE (DLPNO)<a class="headerlink" href="#term-PNO_CONVERGENCE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — General convergence criteria for DLPNO methods</p>
+<dt id="term-PNO_CONVERGENCE-DLPNO">PNO_CONVERGENCE (DLPNO)<a class="headerlink" href="#term-PNO_CONVERGENCE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — General convergence criteria for DLPNO-MP2, DLPNO-CCSD, and DLPNO-CCSD(T). Ignored by DLPNO-CCSDT, DLPNO-CCSDT(Q), and DLPNO-CCSDTQ, which always start from one fixed set of thresholds; set the individual T_CUT_* options to change them.</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: string</p></li>
 <li><p><strong>Possible Values</strong>: LOOSE, NORMAL, TIGHT, VERY_TIGHT</p></li>
@@ -6227,6 +6281,12 @@
 <li><p><strong>Default</strong>: true</p></li>
 </ul>
 </dd>
+<dt id="term-Q0_APPROXIMATION-DLPNO">Q0_APPROXIMATION (DLPNO)<a class="headerlink" href="#term-Q0_APPROXIMATION-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Use Q0 approximation for DLPNO-CCSDT(Q)? (not set explicitly), triggered by indicating ‘dlpno-ccsdt(q0)’ rather than ‘dlpno-ccsdt(q)’</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: <a class="reference internal" href="notes_c.html#op-c-boolean"><span class="std std-ref">boolean</span></a></p></li>
+<li><p><strong>Default</strong>: false</p></li>
+</ul>
+</dd>
 <dt id="term-QC_COUPLING-DCT">QC_COUPLING (DCT)<a class="headerlink" href="#term-QC_COUPLING-DCT" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dct.html#apdx-dct"><span class="std std-ref">DCT</span></a> — Controls whether to include the coupling terms in the DCT electronic Hessian (for ALOGRITHM = QC with QC_TYPE = SIMULTANEOUS only)</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: <a class="reference internal" href="notes_c.html#op-c-boolean"><span class="std std-ref">boolean</span></a></p></li>
@@ -6319,7 +6379,7 @@
 <li><p><strong>Default</strong>: 1e-5</p></li>
 </ul>
 </dd>
-<dt id="term-R_CONVERGENCE-DLPNO">R_CONVERGENCE (DLPNO)<a class="headerlink" href="#term-R_CONVERGENCE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — Residual convergence criteria for local MP2/CCSD/CCSD(T) iterations</p>
+<dt id="term-R_CONVERGENCE-DLPNO">R_CONVERGENCE (DLPNO)<a class="headerlink" href="#term-R_CONVERGENCE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — Residual convergence criterion for iterative DLPNO amplitude equations</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: <a class="reference internal" href="notes_c.html#op-c-conv"><span class="std std-ref">conv double</span></a></p></li>
 <li><p><strong>Default</strong>: 1e-6</p></li>
@@ -7610,6 +7670,18 @@
 <li><p><strong>Default</strong>: 3e-2</p></li>
 </ul>
 </dd>
+<dt id="term-T_CUT_DO_QUADS-DLPNO">T_CUT_DO_QUADS (DLPNO)<a class="headerlink" href="#term-T_CUT_DO_QUADS-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — LMO/PAO threshold for the (Q) algorithm</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 1.0e-2</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_DO_QUADS_PRE-DLPNO">T_CUT_DO_QUADS_PRE (DLPNO)<a class="headerlink" href="#term-T_CUT_DO_QUADS_PRE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — LMO/PAO threshold for the prescreening portion of the (Q) algorithm</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 2.0e-2</p></li>
+</ul>
+</dd>
 <dt id="term-T_CUT_DO_TRIPLES-DLPNO">T_CUT_DO_TRIPLES (DLPNO)<a class="headerlink" href="#term-T_CUT_DO_TRIPLES-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — LMO/PAO threshold for the (T) algorithm</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
@@ -7634,22 +7706,40 @@
 <li><p><strong>Default</strong>: 0.997</p></li>
 </ul>
 </dd>
-<dt id="term-T_CUT_ENERGY_MP2-DLPNO">T_CUT_ENERGY_MP2 (DLPNO)<a class="headerlink" href="#term-T_CUT_ENERGY_MP2-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Pair energy tolerance for removing PNOs (for preceeding DLPNO-MP2 computation)</p>
+<dt id="term-T_CUT_ENERGY_MP2-DLPNO">T_CUT_ENERGY_MP2 (DLPNO)<a class="headerlink" href="#term-T_CUT_ENERGY_MP2-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Pair energy tolerance for removing PNOs (for preceding DLPNO-MP2 computation)</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 0.999</p></li>
 </ul>
 </dd>
-<dt id="term-T_CUT_ITER-DLPNO">T_CUT_ITER (DLPNO)<a class="headerlink" href="#term-T_CUT_ITER-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Energy difference in which to stop considering triples in iterative (T)</p>
+<dt id="term-T_CUT_ITER-DLPNO">T_CUT_ITER (DLPNO)<a class="headerlink" href="#term-T_CUT_ITER-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Relative energy-change threshold for skipping triplets during iterative (T). Convergence requires a final iteration with all triplets active.</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 1e-5</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_ITER_Q-DLPNO">T_CUT_ITER_Q (DLPNO)<a class="headerlink" href="#term-T_CUT_ITER_Q-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Relative energy-change threshold for skipping quadruplets during iterative (Q). Convergence requires a final iteration with all quadruplets active.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 1.0e-4</p></li>
 </ul>
 </dd>
 <dt id="term-T_CUT_MKN-DLPNO">T_CUT_MKN (DLPNO)<a class="headerlink" href="#term-T_CUT_MKN-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — Mulliken charge threshold for including aux BFs on atom (a) in domain of LMO (i)</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 1e-3</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_MKN_QUADS-DLPNO">T_CUT_MKN_QUADS (DLPNO)<a class="headerlink" href="#term-T_CUT_MKN_QUADS-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Local density fitting tolerance for the (Q) algorithm</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 1.0e-2</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_MKN_QUADS_PRE-DLPNO">T_CUT_MKN_QUADS_PRE (DLPNO)<a class="headerlink" href="#term-T_CUT_MKN_QUADS_PRE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Local density fitting tolerance for the prescreening portion of the (Q) algorithm</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 1.0e-1</p></li>
 </ul>
 </dd>
 <dt id="term-T_CUT_MKN_TRIPLES-DLPNO">T_CUT_MKN_TRIPLES (DLPNO)<a class="headerlink" href="#term-T_CUT_MKN_TRIPLES-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Local density fitting tolerance for the (T) algorithm</p>
@@ -7670,7 +7760,7 @@
 <li><p><strong>Default</strong>: 1e-5</p></li>
 </ul>
 </dd>
-<dt id="term-T_CUT_PAIRS_MP2-DLPNO">T_CUT_PAIRS_MP2 (DLPNO)<a class="headerlink" href="#term-T_CUT_PAIRS_MP2-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — The tolerance to decide between “Weak Pairs” and “SC-MP2 Pairs” after dipole screening</p>
+<dt id="term-T_CUT_PAIRS_MP2-DLPNO">T_CUT_PAIRS_MP2 (DLPNO)<a class="headerlink" href="#term-T_CUT_PAIRS_MP2-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — The tolerance to decide between “Weak Pairs” and “SC-MP2 Pairs” after dipole screening. For DLPNO-CCSDT and higher methods, this value is overridden by T_CUT_PAIRS so that no separate weak-pair interval remains.</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 1e-6</p></li>
@@ -7682,7 +7772,7 @@
 <li><p><strong>Default</strong>: 1e-8</p></li>
 </ul>
 </dd>
-<dt id="term-T_CUT_PNO_MP2-DLPNO">T_CUT_PNO_MP2 (DLPNO)<a class="headerlink" href="#term-T_CUT_PNO_MP2-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation number threshold for removing PNOs (for preceeding DLPNO-MP2 computation)</p>
+<dt id="term-T_CUT_PNO_MP2-DLPNO">T_CUT_PNO_MP2 (DLPNO)<a class="headerlink" href="#term-T_CUT_PNO_MP2-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation number threshold for removing PNOs (for preceding DLPNO-MP2 computation)</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 1e-10</p></li>
@@ -7694,10 +7784,58 @@
 <li><p><strong>Default</strong>: 1e-6</p></li>
 </ul>
 </dd>
+<dt id="term-T_CUT_QNO-DLPNO">T_CUT_QNO (DLPNO)<a class="headerlink" href="#term-T_CUT_QNO-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation number threshold for removing QNOs</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 3.33e-7</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_QNO_DIAG_SCALE-DLPNO">T_CUT_QNO_DIAG_SCALE (DLPNO)<a class="headerlink" href="#term-T_CUT_QNO_DIAG_SCALE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — How much to scale T_CUT_QNO by for quadruplets containing two of the same orbitals (iijk)</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 1.0</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_QNO_FULL-DLPNO">T_CUT_QNO_FULL (DLPNO)<a class="headerlink" href="#term-T_CUT_QNO_FULL-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation number threshold for removing QNOs with full quadruples</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 3.33e-6</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_QNO_PRE-DLPNO">T_CUT_QNO_PRE (DLPNO)<a class="headerlink" href="#term-T_CUT_QNO_PRE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation number threshold used in the quadruples prescreening step</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 3.33e-6</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_QNO_STRONG-DLPNO">T_CUT_QNO_STRONG (DLPNO)<a class="headerlink" href="#term-T_CUT_QNO_STRONG-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Absolute QNO occupation cutoff for strong quadruplets in an iterative DLPNO-CCSDT(Q) calculation. Ignored when full quadruples are requested.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 3.33e-6</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_QNO_WEAK-DLPNO">T_CUT_QNO_WEAK (DLPNO)<a class="headerlink" href="#term-T_CUT_QNO_WEAK-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Absolute QNO occupation cutoff for weak quadruplets in an iterative DLPNO-CCSDT(Q) calculation. Ignored when full quadruples are requested.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 3.33e-6</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_QUADS_WEAK-DLPNO">T_CUT_QUADS_WEAK (DLPNO)<a class="headerlink" href="#term-T_CUT_QUADS_WEAK-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Quadruples energy threshold for a quadruplet (ijkl) to not be further considered</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 1.0e-8</p></li>
+</ul>
+</dd>
 <dt id="term-T_CUT_TNO-DLPNO">T_CUT_TNO (DLPNO)<a class="headerlink" href="#term-T_CUT_TNO-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> — Occupation number threshold for removing TNOs</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 1e-9</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_TNO_FULL-DLPNO">T_CUT_TNO_FULL (DLPNO)<a class="headerlink" href="#term-T_CUT_TNO_FULL-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation number threshold for removing TNOs with full triples</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 1.0e-7</p></li>
 </ul>
 </dd>
 <dt id="term-T_CUT_TNO_PRE-DLPNO">T_CUT_TNO_PRE (DLPNO)<a class="headerlink" href="#term-T_CUT_TNO_PRE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation number threshold used in the prescreening step</p>
@@ -7706,13 +7844,25 @@
 <li><p><strong>Default</strong>: 1e-7</p></li>
 </ul>
 </dd>
-<dt id="term-T_CUT_TNO_STRONG_SCALE-DLPNO">T_CUT_TNO_STRONG_SCALE (DLPNO)<a class="headerlink" href="#term-T_CUT_TNO_STRONG_SCALE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — T_CUT_TNO scaling for strong triplets in the iterative (T) algorithm</p>
+<dt id="term-T_CUT_TNO_STRONG-DLPNO">T_CUT_TNO_STRONG (DLPNO)<a class="headerlink" href="#term-T_CUT_TNO_STRONG-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Absolute TNO occupation cutoff for strong triplets in an iterative DLPNO-CCSD(T) calculation. Takes precedence over T_CUT_TNO_STRONG_SCALE when explicitly set and is ignored when full triples are requested.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 1.0e-8</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_TNO_STRONG_SCALE-DLPNO">T_CUT_TNO_STRONG_SCALE (DLPNO)<a class="headerlink" href="#term-T_CUT_TNO_STRONG_SCALE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Legacy multiplier that sets the strong-triplet iterative-(T) cutoff relative to T_CUT_TNO when T_CUT_TNO_STRONG is not explicitly set. Prefer the absolute option for new inputs.</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 10.0</p></li>
 </ul>
 </dd>
-<dt id="term-T_CUT_TNO_WEAK_SCALE-DLPNO">T_CUT_TNO_WEAK_SCALE (DLPNO)<a class="headerlink" href="#term-T_CUT_TNO_WEAK_SCALE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — T_CUT_TNO scaling for weak triplets in the iterative (T) algorithm</p>
+<dt id="term-T_CUT_TNO_WEAK-DLPNO">T_CUT_TNO_WEAK (DLPNO)<a class="headerlink" href="#term-T_CUT_TNO_WEAK-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Absolute TNO occupation cutoff for weak triplets in an iterative DLPNO-CCSD(T) calculation. Takes precedence over T_CUT_TNO_WEAK_SCALE when explicitly set and is ignored when full triples are requested.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 1.0e-7</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_TNO_WEAK_SCALE-DLPNO">T_CUT_TNO_WEAK_SCALE (DLPNO)<a class="headerlink" href="#term-T_CUT_TNO_WEAK_SCALE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Legacy multiplier that sets the weak-triplet iterative-(T) cutoff relative to T_CUT_TNO when T_CUT_TNO_WEAK is not explicitly set. Prefer the absolute option for new inputs.</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 100.0</p></li>
@@ -7724,16 +7874,34 @@
 <li><p><strong>Default</strong>: 0.999</p></li>
 </ul>
 </dd>
-<dt id="term-T_CUT_TRACE_MP2-DLPNO">T_CUT_TRACE_MP2 (DLPNO)<a class="headerlink" href="#term-T_CUT_TRACE_MP2-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation trace sum threshold for removing PNOs (for preceeding DLPNO-MP2 computation)</p>
+<dt id="term-T_CUT_TRACE_MP2-DLPNO">T_CUT_TRACE_MP2 (DLPNO)<a class="headerlink" href="#term-T_CUT_TRACE_MP2-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation trace sum threshold for removing PNOs (for preceding DLPNO-MP2 computation)</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 0.9999</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_TRACE_XPNO-DLPNO">T_CUT_TRACE_XPNO (DLPNO)<a class="headerlink" href="#term-T_CUT_TRACE_XPNO-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation trace sum threshold for removing XPNOs</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 0.0</p></li>
 </ul>
 </dd>
 <dt id="term-T_CUT_TRIPLES_WEAK-DLPNO">T_CUT_TRIPLES_WEAK (DLPNO)<a class="headerlink" href="#term-T_CUT_TRIPLES_WEAK-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Triples energy threshold for a triplet (ijk) to not be further considered</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: double</p></li>
 <li><p><strong>Default</strong>: 1e-8</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_XPNO-DLPNO">T_CUT_XPNO (DLPNO)<a class="headerlink" href="#term-T_CUT_XPNO-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation number threshold for extended pair natural orbitals (XPNOs). Defaults to three times T_CUT_QNO_FULL.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 9.99e-6</p></li>
+</ul>
+</dd>
+<dt id="term-T_CUT_XPNO_DIAG_SCALE-DLPNO">T_CUT_XPNO_DIAG_SCALE (DLPNO)<a class="headerlink" href="#term-T_CUT_XPNO_DIAG_SCALE-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Occupation number threshold scaling to apply to XPNOs for diagonal pairs ii</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: double</p></li>
+<li><p><strong>Default</strong>: 0.33</p></li>
 </ul>
 </dd>
 <dt id="term-TDM-DETCI">TDM (DETCI)<a class="headerlink" href="#term-TDM-DETCI" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__detci.html#apdx-detci"><span class="std std-ref">DETCI</span></a> — Do compute the transition density? Note: only transition densities between roots of the same symmetry will be evaluated. DETCI does not compute states of different irreps within the same computation; to do this, lower the symmetry of the computation.</p>
@@ -8130,13 +8298,19 @@
 <li><p><strong>Default</strong>: false</p></li>
 </ul>
 </dd>
+<dt id="term-WRITE_QUADRUPLES_INTERMEDIATES-DLPNO">WRITE_QUADRUPLES_INTERMEDIATES (DLPNO)<a class="headerlink" href="#term-WRITE_QUADRUPLES_INTERMEDIATES-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Write iterative DLPNO-(Q) source terms and reusable energy intermediates to disk? This also writes T4 amplitudes for standalone DLPNO-CCSDT(Q). DLPNO-CCSDTQ always keeps T4 amplitudes in memory.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: <a class="reference internal" href="notes_c.html#op-c-boolean"><span class="std std-ref">boolean</span></a></p></li>
+<li><p><strong>Default</strong>: false</p></li>
+</ul>
+</dd>
 <dt id="term-WRITE_TRAJECTORY-OPTKING">WRITE_TRAJECTORY (OPTKING)<a class="headerlink" href="#term-WRITE_TRAJECTORY-OPTKING" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__optking.html#apdx-optking"><span class="std std-ref">OPTKING</span></a> — <a class="reference internal" href="optking.html#optking.v2.optparams.OptParams.write_trajectory" title="optking.v2.optparams.OptParams.write_trajectory"><code class="xref py py-attr docutils literal notranslate"><span class="pre">write_trajectory</span></code></a></p>
 <ul class="simple">
 <li><p><strong>Type</strong>: <a class="reference internal" href="notes_c.html#op-c-boolean"><span class="std std-ref">boolean</span></a></p></li>
 <li><p><strong>Default</strong>: false</p></li>
 </ul>
 </dd>
-<dt id="term-WRITE_TRIPLES_AMPLITUDES-DLPNO">WRITE_TRIPLES_AMPLITUDES (DLPNO)<a class="headerlink" href="#term-WRITE_TRIPLES_AMPLITUDES-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Write triples amplitudes to disk?</p>
+<dt id="term-WRITE_TRIPLES_AMPLITUDES-DLPNO">WRITE_TRIPLES_AMPLITUDES (DLPNO)<a class="headerlink" href="#term-WRITE_TRIPLES_AMPLITUDES-DLPNO" title="Link to this term">¶</a></dt><dd><p><a class="reference internal" href="autodir_options_c/module__dlpno.html#apdx-dlpno"><span class="std std-ref">DLPNO</span></a> <strong>(Expert)</strong> — Write triples amplitudes to disk for standalone DLPNO-CCSD(T)? DLPNO-CCSDT and higher require in-core triples and ignore this option.</p>
 <ul class="simple">
 <li><p><strong>Type</strong>: <a class="reference internal" href="notes_c.html#op-c-boolean"><span class="std std-ref">boolean</span></a></p></li>
 <li><p><strong>Default</strong>: false</p></li>
@@ -8283,7 +8457,7 @@
     <li><a href="http://forum.psicode.org"><i class="fa fa-comments-o fa-lg"></i></a></li>
     <li><a href="http://github.com/psi4/psi4/edit/master/doc/sphinxman/source/autodoc_glossary_options_c.rst"><i class="fa fa-pencil fa-lg"></i></a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
-    <li><a href="http://github.com/psi4/psi4/tree/0a348d4">1.12a1.dev102</a></li>
+    <li><a href="http://github.com/psi4/psi4/tree/ef49234">1.12a1.dev103</a></li>
     <li style="color: #1a4162">&nbsp;&middot;&nbsp;</li>
     <li class="nav-item nav-item-0"><a href="index.html">
         <span style="font-family: Optima, sans-serif;">P<span style="font-size: 82%;">SI</span>4</span>
@@ -8297,7 +8471,7 @@
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2007-2026, The Psi4 Project.
-      Last updated on Thursday, 24 December 2026 06:47AM.
+      Last updated on Saturday, 26 December 2026 12:29AM.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
     </div>
     <!-- cloud_sptheme 1.4 -->

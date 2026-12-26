@@ -3398,19 +3398,19 @@ Keywords by Alpha
       * **Default**: BOYS
 
    DLPNO_MAXITER (DLPNO)
-      :ref:`apdx:DLPNO` |w---w| Maximum number of iterations to determine the MP2/CCSD/CCSD(T) amplitudes.
+      :ref:`apdx:DLPNO` |w---w| Maximum number of iterations for solving DLPNO amplitude equations
 
       * **Type**: integer
       * **Default**: 50
 
    DLPNO_TOGGLE_MEMORY (DLPNO)
-      :ref:`apdx:DLPNO` |w---w| Perform automatic memory checks to toggle between core and disk? (NOT recommended to change this for average user).
+      :ref:`apdx:DLPNO` |w---w| Automatically adjust storage and DIIS settings to fit the available memory. DLPNO-CCSDT and higher methods enforce their memory checks even when this option is disabled. A stage stops if its estimated peak exceeds 90% of the allocated memory.
 
       * **Type**: :ref:`boolean <op_c_boolean>`
       * **Default**: true
 
    E_CONVERGENCE (DLPNO)
-      :ref:`apdx:DLPNO` |w---w| Energy convergence criteria for local MP2/CCSD/CCSD(T) iterations
+      :ref:`apdx:DLPNO` |w---w| Energy convergence criterion for iterative DLPNO amplitude equations
 
       * **Type**: :ref:`conv double <op_c_conv>`
       * **Default**: 1e-6
@@ -3428,14 +3428,14 @@ Keywords by Alpha
       * **Default**: 1000
 
    PNO_CONVERGENCE (DLPNO)
-      :ref:`apdx:DLPNO` |w---w| General convergence criteria for DLPNO methods
+      :ref:`apdx:DLPNO` |w---w| General convergence criteria for DLPNO-MP2, DLPNO-CCSD, and DLPNO-CCSD(T). Ignored by DLPNO-CCSDT, DLPNO-CCSDT(Q), and DLPNO-CCSDTQ, which always start from one fixed set of thresholds; set the individual T_CUT_* options to change them.
 
       * **Type**: string
       * **Possible Values**: LOOSE, NORMAL, TIGHT, VERY\_TIGHT
       * **Default**: NORMAL
 
    R_CONVERGENCE (DLPNO)
-      :ref:`apdx:DLPNO` |w---w| Residual convergence criteria for local MP2/CCSD/CCSD(T) iterations
+      :ref:`apdx:DLPNO` |w---w| Residual convergence criterion for iterative DLPNO amplitude equations
 
       * **Type**: :ref:`conv double <op_c_conv>`
       * **Default**: 1e-6
@@ -7256,10 +7256,10 @@ Keywords by Alpha
       * **Default**: 0
 
    DLPNO_ALGORITHM (DLPNO)
-      :ref:`apdx:DLPNO` **(Expert)** |w---w| Which DLPNO Algorithm to run (not set by user) 
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| DLPNO algorithm selected by the driver (not set directly by the user) 
 
       * **Type**: string
-      * **Possible Values**: MP2, CCSD, CCSD(T)
+      * **Possible Values**: MP2, CCSD, CCSD(T), CCSDT, CCSDT(Q), CCSDTQ
       * **Default**: CCSD(T)
 
    DLPNO_AO_INTS_TOL (DLPNO)
@@ -7269,7 +7269,7 @@ Keywords by Alpha
       * **Default**: 1.0e-10
 
    F_CUT (DLPNO)
-      :ref:`apdx:DLPNO` **(Expert)** |w---w| Fock matrix threshold for treating ampltudes as coupled during local MP2 iterations 
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Fock matrix threshold for treating amplitudes as coupled during local MP2 iterations 
 
       * **Type**: double
       * **Default**: 1e-5
@@ -7279,6 +7279,12 @@ Keywords by Alpha
 
       * **Type**: integer
       * **Default**: 5
+
+   Q0_APPROXIMATION (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Use Q0 approximation for DLPNO-CCSDT(Q)? (not set explicitly), triggered by indicating 'dlpno-ccsdt(q0)' rather than 'dlpno-ccsdt(q)' 
+
+      * **Type**: :ref:`boolean <op_c_boolean>`
+      * **Default**: false
 
    S_CUT (DLPNO)
       :ref:`apdx:DLPNO` **(Expert)** |w---w| Overlap matrix threshold for removing linear dependencies 
@@ -7335,19 +7341,19 @@ Keywords by Alpha
       * **Default**: 0.997
 
    T_CUT_ENERGY_MP2 (DLPNO)
-      :ref:`apdx:DLPNO` **(Expert)** |w---w| Pair energy tolerance for removing PNOs (for preceeding DLPNO-MP2 computation) 
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Pair energy tolerance for removing PNOs (for preceding DLPNO-MP2 computation) 
 
       * **Type**: double
       * **Default**: 0.999
 
    T_CUT_PAIRS_MP2 (DLPNO)
-      :ref:`apdx:DLPNO` **(Expert)** |w---w| The tolerance to decide between "Weak Pairs" and "SC-MP2 Pairs" after dipole screening 
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| The tolerance to decide between "Weak Pairs" and "SC-MP2 Pairs" after dipole screening. For DLPNO-CCSDT and higher methods, this value is overridden by T_CUT_PAIRS so that no separate weak-pair interval remains. 
 
       * **Type**: double
       * **Default**: 1e-6
 
    T_CUT_PNO_MP2 (DLPNO)
-      :ref:`apdx:DLPNO` **(Expert)** |w---w| Occupation number threshold for removing PNOs (for preceeding DLPNO-MP2 computation) 
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Occupation number threshold for removing PNOs (for preceding DLPNO-MP2 computation) 
 
       * **Type**: double
       * **Default**: 1e-10
@@ -7359,13 +7365,13 @@ Keywords by Alpha
       * **Default**: 0.999
 
    T_CUT_TRACE_MP2 (DLPNO)
-      :ref:`apdx:DLPNO` **(Expert)** |w---w| Occupation trace sum threshold for removing PNOs (for preceeding DLPNO-MP2 computation) 
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Occupation trace sum threshold for removing PNOs (for preceding DLPNO-MP2 computation) 
 
       * **Type**: double
       * **Default**: 0.9999
 
    F_CUT_T (DLPNO)
-      :ref:`apdx:DLPNO` **(Expert)** |w---w| Fock matrix threshold for treating ampltudes as coupled during local (T) iterations 
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Fock matrix threshold for treating amplitudes as coupled during local (T) iterations 
 
       * **Type**: double
       * **Default**: 1e-3
@@ -7395,7 +7401,7 @@ Keywords by Alpha
       * **Default**: 2e-2
 
    T_CUT_ITER (DLPNO)
-      :ref:`apdx:DLPNO` **(Expert)** |w---w| Energy difference in which to stop considering triples in iterative (T) 
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Relative energy-change threshold for skipping triplets during iterative (T). Convergence requires a final iteration with all triplets active. 
 
       * **Type**: double
       * **Default**: 1e-5
@@ -7418,14 +7424,26 @@ Keywords by Alpha
       * **Type**: double
       * **Default**: 1e-7
 
+   T_CUT_TNO_STRONG (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Absolute TNO occupation cutoff for strong triplets in an iterative DLPNO-CCSD(T) calculation. Takes precedence over T_CUT_TNO_STRONG_SCALE when explicitly set and is ignored when full triples are requested. 
+
+      * **Type**: double
+      * **Default**: 1.0e-8
+
    T_CUT_TNO_STRONG_SCALE (DLPNO)
-      :ref:`apdx:DLPNO` **(Expert)** |w---w| T_CUT_TNO scaling for strong triplets in the iterative (T) algorithm 
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Legacy multiplier that sets the strong-triplet iterative-(T) cutoff relative to T_CUT_TNO when T_CUT_TNO_STRONG is not explicitly set. Prefer the absolute option for new inputs. 
 
       * **Type**: double
       * **Default**: 10.0
 
+   T_CUT_TNO_WEAK (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Absolute TNO occupation cutoff for weak triplets in an iterative DLPNO-CCSD(T) calculation. Takes precedence over T_CUT_TNO_WEAK_SCALE when explicitly set and is ignored when full triples are requested. 
+
+      * **Type**: double
+      * **Default**: 1.0e-7
+
    T_CUT_TNO_WEAK_SCALE (DLPNO)
-      :ref:`apdx:DLPNO` **(Expert)** |w---w| T_CUT_TNO scaling for weak triplets in the iterative (T) algorithm 
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Legacy multiplier that sets the weak-triplet iterative-(T) cutoff relative to T_CUT_TNO when T_CUT_TNO_WEAK is not explicitly set. Prefer the absolute option for new inputs. 
 
       * **Type**: double
       * **Default**: 100.0
@@ -7435,6 +7453,156 @@ Keywords by Alpha
 
       * **Type**: double
       * **Default**: 1e-8
+
+   DLPNO_CCSDT_DAMPING (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Damping for amplitude updates in DLPNO-CCSDT iterations: the fraction (0 <= x < 1) of the previous amplitude retained. Applied to a T1, T2, or T3 block only when its residual grew since that block's previous update. Experimental; zero (the default) disables damping. 
+
+      * **Type**: double
+      * **Default**: 0.0
+
+   DLPNO_CCSDT_MICROITERATIONS (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Number of T1/T2 microiteration updates per full-triples iteration (increase this value for systems with strong multireference character) 
+
+      * **Type**: integer
+      * **Default**: 3
+
+   T_CUT_TNO_FULL (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Occupation number threshold for removing TNOs with full triples 
+
+      * **Type**: double
+      * **Default**: 1.0e-7
+
+   F_CUT_Q (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Fock matrix threshold for treating amplitudes as coupled during local (Q) iterations 
+
+      * **Type**: double
+      * **Default**: 1.0e-3
+
+   MIN_QNOS (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Minimum number of QNOs required in each quadruplet 
+
+      * **Type**: integer
+      * **Default**: 4
+
+   T_CUT_DO_QUADS (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| LMO/PAO threshold for the (Q) algorithm 
+
+      * **Type**: double
+      * **Default**: 1.0e-2
+
+   T_CUT_DO_QUADS_PRE (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| LMO/PAO threshold for the prescreening portion of the (Q) algorithm 
+
+      * **Type**: double
+      * **Default**: 2.0e-2
+
+   T_CUT_ITER_Q (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Relative energy-change threshold for skipping quadruplets during iterative (Q). Convergence requires a final iteration with all quadruplets active. 
+
+      * **Type**: double
+      * **Default**: 1.0e-4
+
+   T_CUT_MKN_QUADS (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Local density fitting tolerance for the (Q) algorithm 
+
+      * **Type**: double
+      * **Default**: 1.0e-2
+
+   T_CUT_MKN_QUADS_PRE (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Local density fitting tolerance for the prescreening portion of the (Q) algorithm 
+
+      * **Type**: double
+      * **Default**: 1.0e-1
+
+   T_CUT_QNO (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Occupation number threshold for removing QNOs 
+
+      * **Type**: double
+      * **Default**: 3.33e-7
+
+   T_CUT_QNO_DIAG_SCALE (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| How much to scale T_CUT_QNO by for quadruplets containing two of the same orbitals (iijk) 
+
+      * **Type**: double
+      * **Default**: 1.0
+
+   T_CUT_QNO_PRE (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Occupation number threshold used in the quadruples prescreening step 
+
+      * **Type**: double
+      * **Default**: 3.33e-6
+
+   T_CUT_QNO_STRONG (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Absolute QNO occupation cutoff for strong quadruplets in an iterative DLPNO-CCSDT(Q) calculation. Ignored when full quadruples are requested. 
+
+      * **Type**: double
+      * **Default**: 3.33e-6
+
+   T_CUT_QNO_WEAK (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Absolute QNO occupation cutoff for weak quadruplets in an iterative DLPNO-CCSDT(Q) calculation. Ignored when full quadruples are requested. 
+
+      * **Type**: double
+      * **Default**: 3.33e-6
+
+   T_CUT_QUADS_WEAK (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Quadruples energy threshold for a quadruplet (ijkl) to not be further considered 
+
+      * **Type**: double
+      * **Default**: 1.0e-8
+
+   DLPNO_CCSDTQ_DAMPING (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Damping for amplitude updates in DLPNO-CCSDTQ iterations: the fraction (0 <= x < 1) of the previous amplitude retained. Applied to a T1, T2, T3, or T4 block only when its residual grew since that block's previous update. Experimental; zero (the default) disables damping. 
+
+      * **Type**: double
+      * **Default**: 0.0
+
+   DLPNO_CCSDTQ_MICROITERATIONS (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Number of T1/T2 microiteration updates per full-quadruples iteration (increase this value for systems with strong multireference character) 
+
+      * **Type**: integer
+      * **Default**: 3
+
+   T_CUT_QNO_FULL (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Occupation number threshold for removing QNOs with full quadruples 
+
+      * **Type**: double
+      * **Default**: 3.33e-6
+
+   T_CUT_TRACE_XPNO (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Occupation trace sum threshold for removing XPNOs 
+
+      * **Type**: double
+      * **Default**: 0.0
+
+   T_CUT_XPNO (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Occupation number threshold for extended pair natural orbitals (XPNOs). Defaults to three times T_CUT_QNO_FULL. 
+
+      * **Type**: double
+      * **Default**: 9.99e-6
+
+   T_CUT_XPNO_DIAG_SCALE (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Occupation number threshold scaling to apply to XPNOs for diagonal pairs ii 
+
+      * **Type**: double
+      * **Default**: 0.33
+
+   DLPNO_CCSDTQ_DISK_INTS (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Write expensive DLPNO-CCSDTQ QNO integrals to disk? May be enabled automatically by ``DLPNO_TOGGLE_MEMORY`` when the estimated peak is too large. 
+
+      * **Type**: :ref:`boolean <op_c_boolean>`
+      * **Default**: false
+
+   DLPNO_CCSDT_DISK_INTS (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Write expensive DLPNO-CCSDT TNO integrals to disk? Defaults to true for DLPNO-CCSDTQ only, which retains these integrals during quadruples iterations. 
+
+      * **Type**: :ref:`boolean <op_c_boolean>`
+      * **Default**: false
+
+   EXTRAPOLATE_T4 (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Include T4 amplitudes in DIIS extrapolation for DLPNO-CCSDTQ? May be disabled automatically by ``DLPNO_TOGGLE_MEMORY`` after disk-backed integrals are selected. 
+
+      * **Type**: :ref:`boolean <op_c_boolean>`
+      * **Default**: true
 
    LOW_MEMORY_OVERLAP (DLPNO)
       :ref:`apdx:DLPNO` **(Expert)** |w---w| Use low memory PNO overlap algorithm? 
@@ -7454,8 +7622,14 @@ Keywords by Alpha
       * **Type**: :ref:`boolean <op_c_boolean>`
       * **Default**: false
 
+   WRITE_QUADRUPLES_INTERMEDIATES (DLPNO)
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Write iterative DLPNO-(Q) source terms and reusable energy intermediates to disk? This also writes T4 amplitudes for standalone DLPNO-CCSDT(Q). DLPNO-CCSDTQ always keeps T4 amplitudes in memory. 
+
+      * **Type**: :ref:`boolean <op_c_boolean>`
+      * **Default**: false
+
    WRITE_TRIPLES_AMPLITUDES (DLPNO)
-      :ref:`apdx:DLPNO` **(Expert)** |w---w| Write triples amplitudes to disk? 
+      :ref:`apdx:DLPNO` **(Expert)** |w---w| Write triples amplitudes to disk for standalone DLPNO-CCSD(T)? DLPNO-CCSDT and higher require in-core triples and ignore this option. 
 
       * **Type**: :ref:`boolean <op_c_boolean>`
       * **Default**: false
